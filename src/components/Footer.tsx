@@ -128,7 +128,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="text-sm text-slate-400">
-                г. Москва, ул. Промышленная, д. 15, стр. 2
+                г. Новосибирск, ул. Богдана-Хмельницого 67\1
               </li>
               <li className="text-xs text-slate-500 pt-1">
                 Пн–Пт: 8:00–20:00
