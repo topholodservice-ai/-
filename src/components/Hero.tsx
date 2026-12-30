@@ -3,13 +3,22 @@ import CTA from "./CTA";
 export default function Hero() {
   return (
     <section className="relative pt-24 lg:pt-32 pb-16 lg:pb-24 overflow-hidden">
-      {/* Background with modern gradient */}
+      {/* Animated gradient background */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary-50 via-white to-accent-50/30" />
-
-      {/* Animated background elements */}
-      <div className="absolute top-20 right-0 w-96 h-96 bg-primary-100/40 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-0 left-0 w-72 h-72 bg-accent-100/30 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-primary-100/20 to-accent-100/20 rounded-full blur-3xl animate-pulse-slow" />
+      
+      {/* Animated gradient orbs */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -top-1/2 -left-1/4 w-[75%] h-[75%] bg-gradient-to-br from-primary-200/30 to-accent-200/20 rounded-full blur-3xl animate-float" />
+        <div className="absolute top-1/4 -right-1/4 w-[60%] h-[60%] bg-gradient-to-bl from-accent-200/25 to-primary-100/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '3s' }} />
+        <div className="absolute -bottom-1/4 left-1/3 w-[50%] h-[50%] bg-gradient-to-t from-primary-100/30 to-accent-100/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '1.5s' }} />
+        
+        {/* Moving light streaks */}
+        <div className="absolute top-0 left-0 w-full h-full opacity-30">
+          <div className="absolute top-1/4 left-0 w-96 h-1 bg-gradient-to-r from-transparent via-primary-300 to-transparent animate-shimmer" style={{ animationDuration: '4s' }} />
+          <div className="absolute top-2/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-accent-300 to-transparent animate-shimmer" style={{ animationDuration: '5s', animationDelay: '1s' }} />
+          <div className="absolute top-3/4 left-0 w-64 h-1 bg-gradient-to-r from-transparent via-primary-200 to-transparent animate-shimmer" style={{ animationDuration: '6s', animationDelay: '2s' }} />
+        </div>
+      </div>
 
       {/* Grid pattern overlay */}
       <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
