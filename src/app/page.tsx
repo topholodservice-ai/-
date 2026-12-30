@@ -5,6 +5,7 @@ import AdvantageCard from "@/components/AdvantageCard";
 import ServiceCard from "@/components/ServiceCard";
 import CTA from "@/components/CTA";
 import AnimatedSection from "@/components/AnimatedSection";
+import AnimatedSplash from "@/components/AnimatedSplash";
 import { advantages, services, steps, stats } from "@/app/data";
 
 export const metadata: Metadata = {
@@ -16,6 +17,9 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      {/* Animated Splash Screen */}
+      <AnimatedSplash />
+
       {/* Hero */}
       <Hero />
 
