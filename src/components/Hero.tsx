@@ -5,19 +5,19 @@ export default function Hero() {
     <section className="relative pt-24 lg:pt-32 pb-16 lg:pb-24 overflow-hidden">
       {/* Background with modern gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary-50 via-white to-accent-50/30" />
-      
+
       {/* Animated background elements */}
       <div className="absolute top-20 right-0 w-96 h-96 bg-primary-100/40 rounded-full blur-3xl animate-float" />
       <div className="absolute bottom-0 left-0 w-72 h-72 bg-accent-100/30 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }} />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-primary-100/20 to-accent-100/20 rounded-full blur-3xl" />
-      
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-primary-100/20 to-accent-100/20 rounded-full blur-3xl animate-pulse-slow" />
+
       {/* Grid pattern overlay */}
       <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
           {/* Badge with modern design */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary-500/10 to-accent-500/10 rounded-full mb-6 border border-primary-200/30">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary-500/10 to-accent-500/10 rounded-full mb-6 border border-primary-200/30 animate-fade-in">
             <span className="w-2 h-2 bg-primary-500 rounded-full animate-pulse" />
             <span className="text-sm font-medium text-primary-700">
               Работаем по всей России
@@ -25,13 +25,13 @@ export default function Hero() {
           </div>
 
           {/* Title with gradient text */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-slate-900 leading-tight mb-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-slate-900 leading-tight mb-6 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
             Ремонт и обслуживание{" "}
             <span className="gradient-text">рефконтейнеров</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-lg lg:text-xl text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto">
+          <p className="text-lg lg:text-xl text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
             Профессиональный сервис рефрижераторных установок{" "}
             <strong className="text-slate-700">Thermo King</strong>,{" "}
             <strong className="text-slate-700">Carrier</strong>,{" "}
@@ -40,7 +40,7 @@ export default function Hero() {
           </p>
 
           {/* CTA Buttons with modern design */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
             <a
               href="/contacts"
               className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary-500 to-accent-500 text-white font-semibold rounded-full hover:from-primary-600 hover:to-accent-600 active:from-primary-700 active:to-accent-700 transition-all shadow-lg shadow-primary-500/25 hover:shadow-xl hover:shadow-primary-500/40 text-base transform hover:-translate-y-0.5"
@@ -83,11 +83,12 @@ export default function Hero() {
         </div>
 
         {/* Brand logos strip with modern design */}
-        <div className="mt-16 lg:mt-20 flex flex-wrap items-center justify-center gap-4 lg:gap-8">
-          {["Thermo King", "Carrier", "Daikin", "Macro"].map((brand) => (
+        <div className="mt-16 lg:mt-20 flex flex-wrap items-center justify-center gap-4 lg:gap-8 animate-fade-in" style={{ animationDelay: '0.8s' }}>
+          {["Thermo King", "Carrier", "Daikin", "Macro"].map((brand, i) => (
             <div
               key={brand}
-              className="group px-6 py-3 bg-white/80 backdrop-blur-sm rounded-full text-sm font-semibold text-slate-500 border border-slate-100 hover:border-primary-200 hover:text-primary-600 hover:shadow-md transition-all duration-300 cursor-default"
+              className="group px-6 py-3 bg-white/80 backdrop-blur-sm rounded-full text-sm font-semibold text-slate-500 border border-slate-100 hover:border-primary-200 hover:text-primary-600 hover:shadow-md transition-all duration-300 cursor-default animate-fade-in-up"
+              style={{ animationDelay: `${0.8 + i * 0.1}s` }}
             >
               {brand}
             </div>
