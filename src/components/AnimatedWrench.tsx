@@ -8,30 +8,28 @@ export default function AnimatedWrench({ className = "w-8 h-8" }: { className?: 
       className={className}
     >
       <defs>
-        {/* Красный градиент для рукоятки */}
-        <linearGradient id="wrenchHandle" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#8B0000" />
-          <stop offset="25%" stopColor="#DC143C" />
-          <stop offset="50%" stopColor="#FF4500" />
-          <stop offset="75%" stopColor="#DC143C" />
-          <stop offset="100%" stopColor="#8B0000" />
+        {/* Стальной градиент */}
+        <linearGradient id="wrenchMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#6B7280" />
+          <stop offset="30%" stopColor="#9CA3AF" />
+          <stop offset="50%" stopColor="#D1D5DB" />
+          <stop offset="70%" stopColor="#9CA3AF" />
+          <stop offset="100%" stopColor="#4B5563" />
         </linearGradient>
-        {/* Красный градиент для головки */}
-        <linearGradient id="wrenchHead" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#8B0000" />
-          <stop offset="30%" stopColor="#DC143C" />
-          <stop offset="70%" stopColor="#FF4500" />
-          <stop offset="100%" stopColor="#8B0000" />
+        {/* Внутренняя тень */}
+        <linearGradient id="wrenchInner" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#374151" />
+          <stop offset="100%" stopColor="#1F2937" />
         </linearGradient>
-        {/* Тень для объёма */}
-        <filter id="wrenchShadow" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0.5" dy="0.8" stdDeviation="0.6" floodColor="#8B0000" floodOpacity="0.5" />
-        </filter>
         {/* Блик */}
         <linearGradient id="highlight" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#FFB6C1" stopOpacity="0.6" />
+          <stop offset="0%" stopColor="#F3F4F6" stopOpacity="0.7" />
           <stop offset="50%" stopColor="#FFF" stopOpacity="0" />
         </linearGradient>
+        {/* Тень */}
+        <filter id="wrenchShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0.5" dy="0.8" stdDeviation="0.6" floodColor="#000" floodOpacity="0.4" />
+        </filter>
       </defs>
 
       <style>{`
@@ -139,41 +137,37 @@ export default function AnimatedWrench({ className = "w-8 h-8" }: { className?: 
         <circle cx="15" cy="15" r="0.4" fill="#FFD700" />
       </g>
 
-      {/* Увеличенный красный ключ */}
+      {/* Ключ автомеханика (рожковый) */}
       <g className="wrench-anim" filter="url(#wrenchShadow)">
-        {/* Рукоятка */}
-        <rect x="19" y="15" width="2" height="14" rx="0.5" fill="url(#wrenchHandle)" />
-        
-        {/* Рифление на рукоятке */}
-        <line x1="19" y1="17" x2="21" y2="17" stroke="#5A0000" strokeWidth="0.3" opacity="0.6" />
-        <line x1="19" y1="18.5" x2="21" y2="18.5" stroke="#5A0000" strokeWidth="0.3" opacity="0.6" />
-        <line x1="19" y1="20" x2="21" y2="20" stroke="#5A0000" strokeWidth="0.3" opacity="0.6" />
-        <line x1="19" y1="21.5" x2="21" y2="21.5" stroke="#5A0000" strokeWidth="0.3" opacity="0.6" />
-        <line x1="19" y1="23" x2="21" y2="23" stroke="#5A0000" strokeWidth="0.3" opacity="0.6" />
-        <line x1="19" y1="24.5" x2="21" y2="24.5" stroke="#5A0000" strokeWidth="0.3" opacity="0.6" />
-        <line x1="19" y1="26" x2="21" y2="26" stroke="#5A0000" strokeWidth="0.3" opacity="0.6" />
-
+        {/* Рукоятка (сужающаяся) */}
+        <path d="M 17,16 L 17,26 Q 17,28 19,28 L 21,28 Q 23,28 23,26 L 23,16 Z" fill="url(#wrenchMetal)" />
         {/* Блик на рукоятке */}
-        <rect x="19.5" y="15" width="0.5" height="14" rx="0.25" fill="url(#highlight)" />
-
-        {/* Головка ключа (нижняя часть) */}
-        <path d="M 16 15 Q 16 14 17 14 L 21 14 Q 22 14 22 15 L 22 18 Q 22 19 21 19 L 17 19 Q 16 19 16 18 Z" fill="url(#wrenchHead)" />
+        <path d="M 18,17 L 18,26 Q 18,27 19,27 L 21,27 Q 22,27 22,26 L 22,17 Z" fill="url(#highlight)" opacity="0.5" />
+        {/* Рифление на рукоятке */}
+        <line x1="18" y1="18" x2="18" y2="26" stroke="#374151" strokeWidth="0.3" opacity="0.5" />
+        <line x1="19" y1="18" x2="19" y2="26" stroke="#374151" strokeWidth="0.3" opacity="0.5" />
+        <line x1="20" y1="18" x2="20" y2="26" stroke="#374151" strokeWidth="0.3" opacity="0.5" />
+        <line x1="21" y1="18" x2="21" y2="26" stroke="#374151" strokeWidth="0.3" opacity="0.5" />
+        <line x1="22" y1="18" x2="22" y2="26" stroke="#374151" strokeWidth="0.3" opacity="0.5" />
         
-        {/* Верхняя часть головки с прорезью */}
-        <path d="M 16 14 Q 16 12 17 12 L 21 12 Q 22.5 12 22.5 14 L 22.5 15.5 Q 22.5 16 22 16 L 16 16 Q 15.5 16 15.5 15.5 L 15.5 14 Q 15.5 13 16 13.5 Z" fill="url(#wrenchHead)" />
+        {/* Соединение */}
+        <path d="M 17,16 Q 17,14 19,14 L 21,14 Q 23,14 23,16 Z" fill="url(#wrenchMetal)" />
         
-        {/* Прорезь в головке */}
-        <rect x="19" y="12" width="1" height="4" rx="0.3" fill="#5A0000" />
+        {/* Рожковая головка */}
+        <path d="M 15,14 L 15,10 Q 15,8 17,8 L 19,8 Q 20,8 20,10 L 20,14 Z" fill="url(#wrenchMetal)" />
+        <path d="M 20,14 L 20,10 Q 20,8 22,8 L 24,8 Q 25,8 25,10 L 25,14 Z" fill="url(#wrenchMetal)" />
         
-        {/* Внутренняя тень прорези */}
-        <rect x="19.1" y="12.1" width="0.8" height="3.8" rx="0.2" fill="#3A0000" opacity="0.6" />
-
-        {/* Блик на головке */}
-        <path d="M 17 13 L 20 13 L 20 15.5 L 17 15.5 Z" fill="url(#highlight)" opacity="0.4" />
-
-        {/* Точки крепления/заклёпки */}
-        <circle cx="17.5" cy="14" r="0.3" fill="#5A0000" />
-        <circle cx="20.5" cy="14" r="0.3" fill="#5A0000" />
+        {/* Внутренняя часть рожка */}
+        <path d="M 16,14 L 16,11 Q 16,9.5 17.5,9.5 L 18.5,9.5 Q 19.5,9.5 19.5,11 L 19.5,14 Z" fill="url(#wrenchInner)" />
+        <path d="M 20.5,14 L 20.5,11 Q 20.5,9.5 21.5,9.5 L 22.5,9.5 Q 24,9.5 24,11 L 24,14 Z" fill="url(#wrenchInner)" />
+        
+        {/* Зубцы */}
+        <path d="M 15,10 L 15,8 Q 15,7 16,7 L 17,7 Q 18,7 18,8 L 18,10 Z" fill="url(#wrenchMetal)" />
+        <path d="M 25,10 L 25,8 Q 25,7 24,7 L 23,7 Q 22,7 22,8 L 22,10 Z" fill="url(#wrenchMetal)" />
+        
+        {/* Блик на рожке */}
+        <path d="M 16,11 L 16,9 Q 16,8.5 17,8.5 L 18,8.5 Q 19,8.5 19,9 L 19,11 Z" fill="url(#highlight)" opacity="0.4" />
+        <path d="M 21,11 L 21,9 Q 21,8.5 22,8.5 L 23,8.5 Q 24,8.5 24,9 L 24,11 Z" fill="url(#highlight)" opacity="0.4" />
       </g>
     </svg>
   );
