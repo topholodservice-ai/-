@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { ShoppingCart, Mail, Menu, X } from "lucide-react";
 
 const navLinks = [
   { href: "/", label: "Главная" },
@@ -120,15 +121,10 @@ export default function Header() {
           <div className="hidden lg:flex items-center gap-4">
             {/* Cart */}
             <Link href="/cart" className="relative p-2 rounded-lg hover:bg-primary-50 transition-colors group">
-              <svg
+              <ShoppingCart
                 className="w-6 h-6 text-slate-600 group-hover:text-primary-600 transition-colors"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
                 strokeWidth={1.5}
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
-              </svg>
+              />
               {cartCount > 0 && (
                 <span className="absolute -top-0.5 -right-0.5 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center">
                   {cartCount}
@@ -141,19 +137,7 @@ export default function Header() {
               href="/contacts"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-500 text-white text-sm font-medium rounded-full hover:bg-primary-600 active:bg-primary-700 transition-colors shadow-sm hover:shadow-md"
             >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth={2}
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                />
-              </svg>
+              <Mail className="w-4 h-4" strokeWidth={2} />
               Оставить заявку
             </a>
           </div>
@@ -164,29 +148,11 @@ export default function Header() {
             className="lg:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors"
             aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
           >
-            <svg
-              className={`w-6 h-6 text-slate-700 transition-transform duration-300 ${
-                menuOpen ? "rotate-90" : ""
-              }`}
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              {menuOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
+            {menuOpen ? (
+              <X className="w-6 h-6 text-slate-700 transition-transform duration-300 rotate-90" strokeWidth={2} />
+            ) : (
+              <Menu className="w-6 h-6 text-slate-700 transition-transform duration-300" strokeWidth={2} />
+            )}
           </button>
         </div>
       </div>
@@ -222,9 +188,7 @@ export default function Header() {
             onClick={() => setMenuOpen(false)}
             className="flex items-center gap-3 text-lg font-medium text-slate-700 hover:text-primary-600 py-3 px-4 rounded-xl hover:bg-primary-50 transition-all duration-300"
           >
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
-            </svg>
+            <ShoppingCart className="w-6 h-6" strokeWidth={1.5} />
             Корзина
             {cartCount > 0 && (
               <span className="ml-auto px-2.5 py-0.5 bg-red-500 text-white text-sm font-bold rounded-full">
