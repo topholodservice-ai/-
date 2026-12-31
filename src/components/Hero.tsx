@@ -3,7 +3,25 @@ import CTA from "./CTA";
 export default function Hero() {
   return (
     <section className="relative pt-24 lg:pt-32 pb-16 lg:pb-24 overflow-hidden">
-      {/* Animated gradient background */}
+      {/* Video background */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ zIndex: 0 }}
+      >
+        <source
+          src="https://cdn.pixabay.com/video/2024/10/22/232824-950995259_large.mp4"
+          type="video/mp4"
+        />
+      </video>
+
+      {/* Dark overlay on video */}
+      <div className="absolute inset-0 bg-gradient-to-br from-primary-900/70 via-primary-800/60 to-accent-900/70" />
+
+      {/* Animated gradient background (fallback + enhancement) */}
       <div className="absolute inset-0 bg-gradient-to-br from-primary-50 via-white to-accent-50/30" />
       
       {/* Animated gradient orbs */}
