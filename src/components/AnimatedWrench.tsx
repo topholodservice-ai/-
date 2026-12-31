@@ -10,22 +10,22 @@ export default function AnimatedWrench({ className = "w-8 h-8" }: { className?: 
       <defs>
         {/* Красный градиент */}
         <linearGradient id="wrenchRed" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#DC2626" />
-          <stop offset="30%" stopColor="#EF4444" />
-          <stop offset="50%" stopColor="#F87171" />
-          <stop offset="70%" stopColor="#EF4444" />
-          <stop offset="100%" stopColor="#B91C1C" />
+          <stop offset="0%" stopColor="#D97706" />
+          <stop offset="30%" stopColor="#F59E0B" />
+          <stop offset="50%" stopColor="#FCD34D" />
+          <stop offset="70%" stopColor="#F59E0B" />
+          <stop offset="100%" stopColor="#B45309" />
         </linearGradient>
         <linearGradient id="wrenchRedDark" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#991B1B" />
-          <stop offset="100%" stopColor="#7F1D1D" />
+          <stop offset="0%" stopColor="#92400E" />
+          <stop offset="100%" stopColor="#78350F" />
         </linearGradient>
         <linearGradient id="highlight" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#FCA5A5" stopOpacity="0.7" />
+          <stop offset="0%" stopColor="#FEF3C7" stopOpacity="0.7" />
           <stop offset="50%" stopColor="#FFF" stopOpacity="0" />
         </linearGradient>
         <filter id="wrenchShadow" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0.5" dy="0.8" stdDeviation="0.6" floodColor="#000" floodOpacity="0.4" />
+          <feDropShadow dx="0.5" dy="0.8" stdDeviation="0.6" floodColor="#78350F" floodOpacity="0.4" />
         </filter>
       </defs>
 
@@ -111,7 +111,7 @@ export default function AnimatedWrench({ className = "w-8 h-8" }: { className?: 
         <g transform="translate(24, 20) rotate(-25) scale(1.4)">
           <path d="M -3,-4 L -3,14 Q -3,16 -1,16 L 1,16 Q 3,16 3,14 L 3,-4 Z" fill="url(#wrenchRed)" />
           <path d="M -1,-3 L -1,13 Q -1,14 0,14 L 1,14 Q 2,14 2,13 L 2,-3 Z" fill="url(#highlight)" opacity="0.6" />
-          <g stroke="#7F1D1D" strokeWidth="0.3" opacity="0.5">
+          <g stroke="#78350F" strokeWidth="0.3" opacity="0.5">
             <line x1="-2" y1="0" x2="-2" y2="14" />
             <line x1="-1" y1="0" x2="-1" y2="14" />
             <line x1="0" y1="0" x2="0" y2="14" />
@@ -131,7 +131,7 @@ export default function AnimatedWrench({ className = "w-8 h-8" }: { className?: 
         <g transform="translate(36, 20) rotate(25) scale(1.4)">
           <path d="M -3,-4 L -3,14 Q -3,16 -1,16 L 1,16 Q 3,16 3,14 L 3,-4 Z" fill="url(#wrenchRed)" />
           <path d="M -1,-3 L -1,13 Q -1,14 0,14 L 1,14 Q 2,14 2,13 L 2,-3 Z" fill="url(#highlight)" opacity="0.6" />
-          <g stroke="#7F1D1D" strokeWidth="0.3" opacity="0.5">
+          <g stroke="#78350F" strokeWidth="0.3" opacity="0.5">
             <line x1="-2" y1="0" x2="-2" y2="14" />
             <line x1="-1" y1="0" x2="-1" y2="14" />
             <line x1="0" y1="0" x2="0" y2="14" />
