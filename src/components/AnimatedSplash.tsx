@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { Truck } from "lucide-react";
 
 export default function AnimatedSplash() {
   const [isVisible, setIsVisible] = useState(true);
@@ -53,40 +54,7 @@ export default function AnimatedSplash() {
               : "opacity-0 scale-50 -rotate-180"
           }`}
         >
-          <svg
-            className="w-32 h-32 lg:w-40 lg:h-40 mx-auto text-white drop-shadow-2xl"
-            viewBox="0 0 36 36"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <rect
-              x="2"
-              y="8"
-              width="32"
-              height="22"
-              rx="3"
-              className="fill-primary-400/30 stroke-white"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M2 14h32"
-              className="stroke-white"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M10 8v20"
-              className="stroke-white"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M18 4v4M14 3l2 2 2-2"
-              className="stroke-white"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <circle cx="26" cy="20" r="3" className="fill-white" />
-          </svg>
+          <Truck className="w-32 h-32 lg:w-40 lg:h-40 mx-auto text-white drop-shadow-2xl" strokeWidth={1.5} />
         </div>
 
         {/* Company name */}

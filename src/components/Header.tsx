@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ShoppingCart, Mail, Menu, X } from "lucide-react";
+import { ShoppingCart, Mail, Menu, X, Truck } from "lucide-react";
 
 const navLinks = [
   { href: "/", label: "Главная" },
@@ -60,40 +60,10 @@ export default function Header() {
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <svg
+            <Truck
               className="w-9 h-9 text-primary-500 group-hover:text-primary-600 transition-colors"
-              viewBox="0 0 36 36"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <rect
-                x="2"
-                y="8"
-                width="32"
-                height="22"
-                rx="3"
-                className="fill-primary-100 stroke-primary-500"
-                strokeWidth="2"
-              />
-              <path
-                d="M2 14h32"
-                className="stroke-primary-500"
-                strokeWidth="2"
-              />
-              <path
-                d="M10 8v20"
-                className="stroke-primary-500"
-                strokeWidth="2"
-              />
-              <path
-                d="M18 4v4M14 3l2 2 2-2"
-                className="stroke-primary-500"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="26" cy="20" r="3" className="fill-primary-500" />
-            </svg>
+              strokeWidth={1.5}
+            />
             <div className="flex flex-col">
               <span className="text-lg lg:text-xl font-bold text-slate-900 leading-tight">
                 ТопХолодСервис
