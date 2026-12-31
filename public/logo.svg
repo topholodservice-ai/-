@@ -54,10 +54,54 @@
       opacity: 0.6;
     }
 
+    @keyframes spark-fly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0);
+      }
+    }
+
+    .spark {
+      animation: spark-fly 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+      opacity: 0;
+    }
+
+    .spark:nth-child(1) { --tx: -4px; --ty: -6px; animation-delay: 0.1s; }
+    .spark:nth-child(2) { --tx: 3px; --ty: -7px; animation-delay: 0.2s; }
+    .spark:nth-child(3) { --tx: -5px; --ty: -3px; animation-delay: 0.3s; }
+    .spark:nth-child(4) { --tx: 4px; --ty: -5px; animation-delay: 0.4s; }
+    .spark:nth-child(5) { --tx: -3px; --ty: -8px; animation-delay: 0.5s; }
+    .spark:nth-child(6) { --tx: 5px; --ty: -4px; animation-delay: 0.6s; }
+    .spark:nth-child(7) { --tx: -6px; --ty: -2px; animation-delay: 0.7s; }
+    .spark:nth-child(8) { --tx: 2px; --ty: -6px; animation-delay: 0.8s; }
+
+    .spark-glow {
+      animation: spark-glow 0.7s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .spark-glow:nth-child(1) { animation-delay: 0.1s; }
+    .spark-glow:nth-child(2) { animation-delay: 0.3s; }
+    .spark-glow:nth-child(3) { animation-delay: 0.5s; }
+    .spark-glow:nth-child(4) { animation-delay: 0.2s; }
+    .spark-glow:nth-child(5) { animation-delay: 0.4s; }
+    .spark-glow:nth-child(6) { animation-delay: 0.6s; }
+
+    @keyframes spark-glow {
+      0%, 100% { opacity: 0; }
+      20%, 80% { opacity: 1; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .wrench-anim,
       .reefer-icon:hover .wrench-anim,
-      #snowflake {
+      #snowflake,
+      .spark,
+      .spark-glow {
         animation: none;
       }
       .wrench-anim path {
@@ -65,6 +109,24 @@
       }
     }
   </style>
+
+  <!-- Градиенты для металлического ключа -->
+  <defs>
+    <linearGradient id="wrenchMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#C0C8D4" />
+      <stop offset="25%" stopColor="#E8ECF2" />
+      <stop offset="50%" stopColor="#D8DDE6" />
+      <stop offset="75%" stopColor="#B0B8C4" />
+      <stop offset="100%" stopColor="#9098A4" />
+    </linearGradient>
+    <linearGradient id="wrenchHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stopColor="#FFF" stop-opacity="0.4" />
+      <stop offset="50%" stopColor="#FFF" stop-opacity="0" />
+    </linearGradient>
+    <filter id="wrenchShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+  </defs>
 
   <!-- 1. СНЕЖИНКА (задний слой) -->
   <g id="snowflake" fill="none" stroke="#0088FF" stroke-width="5"
@@ -119,38 +181,55 @@
   </g>
 
   <!-- 3. ГАЕЧНЫЙ КЛЮЧ (передний слой, анимируемый) -->
-  <g class="wrench-anim">
+  <g class="wrench-anim" filter="url(#wrenchShadow)">
+    <!-- Искры (точка контакта) -->
+    <g class="spark-glow" fill="#FFD700">
+      <circle cx="68" cy="72" r="1.5" />
+      <circle cx="70" cy="70" r="1.2" />
+      <circle cx="66" cy="74" r="1" />
+      <circle cx="72" cy="72" r="1.3" />
+      <circle cx="68" cy="76" r="0.9" />
+      <circle cx="70" cy="74" r="1.4" />
+    </g>
+    <g class="spark">
+      <circle cx="68" cy="72" r="0.5" fill="#FFF" />
+      <circle cx="70" cy="70" r="0.4" fill="#FFA500" />
+      <circle cx="66" cy="74" r="0.3" fill="#FFD700" />
+      <circle cx="72" cy="72" r="0.4" fill="#FFF" />
+      <circle cx="68" cy="76" r="0.3" fill="#FFA500" />
+      <circle cx="70" cy="74" r="0.5" fill="#FFD700" />
+      <circle cx="65" cy="71" r="0.3" fill="#FFF" />
+      <circle cx="73" cy="73" r="0.4" fill="#FFA500" />
+    </g>
     <g transform="translate(73, 75) rotate(-45)">
-      <path d="M -18,-5.5
-               L -23,-8 L -29,-10.5
-               Q -32,-11.5 -32,-8.5 L -32,-4.5 L -25,-4.5
-               Q -22,-4.5 -22,-2 L -22,2
-               Q -22,4.5 -25,4.5 L -32,4.5 L -32,8.5
-               Q -32,11.5 -29,10.5 L -23,8 L -18,5.5
-               L 18,5.5
-               L 23,8 L 29,10.5
-               Q 32,11.5 32,8.5 L 32,4.5 L 25,4.5
-               Q 22,4.5 22,2 L 22,-2
-               Q 22,-4.5 25,-4.5 L 32,-4.5 L 32,-8.5
-               Q 32,-11.5 29,-10.5 L 23,-8 L 18,-5.5 Z"
-            fill="#FFFFFF"
-            stroke="#FFFFFF"
-            stroke-width="9.5"
-            stroke-linejoin="round"/>
-      <path d="M -18,-5.5
-               L -23,-8 L -29,-10.5
-               Q -32,-11.5 -32,-8.5 L -32,-4.5 L -25,-4.5
-               Q -22,-4.5 -22,-2 L -22,2
-               Q -22,4.5 -25,4.5 L -32,4.5 L -32,8.5
-               Q -32,11.5 -29,10.5 L -23,8 L -18,5.5
-               L 18,5.5
-               L 23,8 L 29,10.5
-               Q 32,11.5 32,8.5 L 32,4.5 L 25,4.5
-               Q 22,4.5 22,2 L 22,-2
-               Q 22,-4.5 25,-4.5 L 32,-4.5 L 32,-8.5
-               Q 32,-11.5 29,-10.5 L 23,-8 L 18,-5.5 Z"
-            fill="#E6332A"/>
-      <rect x="-15" y="-2.4" width="30" height="3.6" rx="1.8" fill="#B8231C"/>
+      <!-- Рукоятка с металлическим градиентом -->
+      <rect x="-15" y="-3" width="30" height="6" rx="2" fill="url(#wrenchMetal)" />
+      <!-- Рифление на рукоятке -->
+      <g stroke="#7A8390" strokeWidth="0.5" opacity="0.6">
+        <line x1="-12" y1="-3" x2="-12" y2="3" />
+        <line x1="-9" y1="-3" x2="-9" y2="3" />
+        <line x1="-6" y1="-3" x2="-6" y2="3" />
+        <line x1="-3" y1="-3" x2="-3" y2="3" />
+        <line x1="0" y1="-3" x2="0" y2="3" />
+        <line x1="3" y1="-3" x2="3" y2="3" />
+        <line x1="6" y1="-3" x2="6" y2="3" />
+        <line x1="9" y1="-3" x2="9" y2="3" />
+      </g>
+      <!-- Блик на рукоятке -->
+      <rect x="-14" y="-3" width="28" height="2" rx="1" fill="url(#wrenchHighlight)" />
+      <!-- Головка ключа (нижняя часть) -->
+      <path d="M -8,-3 L -8,8 Q -8,10 -6,10 L 6,10 Q 8,10 8,8 L 8,-3 Z" fill="url(#wrenchMetal)" />
+      <!-- Верхняя часть головки с прорезью -->
+      <path d="M -8,-3 L -8,-10 Q -8,-12 -6,-12 L 6,-12 Q 8,-12 8,-10 L 8,-3 Z" fill="url(#wrenchMetal)" />
+      <!-- Прорезь в головке -->
+      <rect x="-1.5" y="-11" width="3" height="8" rx="1" fill="#6B7585" />
+      <!-- Внутренняя тень прорези -->
+      <rect x="-1" y="-10.5" width="2" height="7" rx="0.5" fill="#4A5360" opacity="0.5" />
+      <!-- Блик на головке -->
+      <path d="M -5,-10 L 4,-10 L 4,-2 L -5,-2 Z" fill="url(#wrenchHighlight)" opacity="0.5" />
+      <!-- Заклёпки/болты -->
+      <circle cx="-4" cy="-7" r="0.8" fill="#8B95A5" />
+      <circle cx="4" cy="-7" r="0.8" fill="#8B95A5" />
     </g>
   </g>
 </svg>
