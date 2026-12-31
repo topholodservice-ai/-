@@ -14,12 +14,12 @@ type Props = {
 };
 
 const iconMap: Record<string, React.ReactNode> = {
-  clock: <Clock className="w-7 h-7" strokeWidth={1.5} />,
-  badge: <BadgeCheck className="w-7 h-7" strokeWidth={1.5} />,
-  parts: <Settings className="w-7 h-7" strokeWidth={1.5} />,
-  shield: <ShieldCheck className="w-7 h-7" strokeWidth={1.5} />,
-  wrench: <AnimatedWrench className="w-7 h-7" />,
-  cycle: <RefreshCw className="w-7 h-7" strokeWidth={1.5} />,
+  clock: <Clock className="w-14 h-14" strokeWidth={1.5} />,
+  badge: <BadgeCheck className="w-14 h-14" strokeWidth={1.5} />,
+  parts: <Settings className="w-14 h-14" strokeWidth={1.5} />,
+  shield: <ShieldCheck className="w-14 h-14" strokeWidth={1.5} />,
+  wrench: <AnimatedWrench className="w-14 h-14" />,
+  cycle: <RefreshCw className="w-14 h-14" strokeWidth={1.5} />,
 };
 
 export default function AdvantageCard({ advantage, index }: Props) {

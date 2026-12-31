@@ -19,7 +19,7 @@ type Props = {
 };
 
 const iconMap: Record<string, React.ReactNode> = {
-  wrench: <AnimatedWrench className="w-8 h-8" />,
+  wrench: <AnimatedWrench className="w-16 h-16" />,
   clipboard: <ClipboardList className="w-8 h-8" strokeWidth={1.5} />,
   search: <Search className="w-8 h-8" strokeWidth={1.5} />,
   snowflake: <Snowflake className="w-8 h-8" strokeWidth={1.5} />,
