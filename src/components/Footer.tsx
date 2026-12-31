@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Truck } from "lucide-react";
 
 const footerLinks = {
   services: [
@@ -26,7 +25,11 @@ export default function Footer() {
           {/* Logo & Description */}
           <div className="sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <Truck className="w-8 h-8 text-primary-400" strokeWidth={1.5} />
+              <img
+                src="/logo.svg"
+                alt="ТопХолодСервис"
+                className="w-8 h-8 text-primary-400"
+              />
               <span className="text-lg font-bold text-white">ТопХолодСервис</span>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed">

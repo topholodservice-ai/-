@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ShoppingCart, Mail, Menu, X, Truck } from "lucide-react";
+import { ShoppingCart, Mail, Menu, X } from "lucide-react";
 
 const navLinks = [
   { href: "/", label: "Главная" },
@@ -60,9 +60,10 @@ export default function Header() {
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <Truck
+            <img
+              src="/logo.svg"
+              alt="ТопХолодСервис"
               className="w-9 h-9 text-primary-500 group-hover:text-primary-600 transition-colors"
-              strokeWidth={1.5}
             />
             <div className="flex flex-col">
               <span className="text-lg lg:text-xl font-bold text-slate-900 leading-tight">
