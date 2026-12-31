@@ -8,24 +8,21 @@ export default function AnimatedWrench({ className = "w-8 h-8" }: { className?: 
       className={className}
     >
       <defs>
-        {/* Красный градиент */}
+        {/* Жёлтый градиент */}
         <linearGradient id="wrenchRed" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#D97706" />
-          <stop offset="30%" stopColor="#F59E0B" />
-          <stop offset="50%" stopColor="#FCD34D" />
-          <stop offset="70%" stopColor="#F59E0B" />
-          <stop offset="100%" stopColor="#B45309" />
+          <stop offset="0%" stopColor="#F59E0B" />
+          <stop offset="100%" stopColor="#F59E0B" />
         </linearGradient>
         <linearGradient id="wrenchRedDark" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#92400E" />
-          <stop offset="100%" stopColor="#78350F" />
+          <stop offset="0%" stopColor="#D97706" />
+          <stop offset="100%" stopColor="#D97706" />
         </linearGradient>
         <linearGradient id="highlight" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#FEF3C7" stopOpacity="0.7" />
-          <stop offset="50%" stopColor="#FFF" stopOpacity="0" />
+          <stop offset="0%" stopColor="#FDE68A" stopOpacity="0.5" />
+          <stop offset="50%" stopColor="#FDE68A" stopOpacity="0" />
         </linearGradient>
         <filter id="wrenchShadow" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0.5" dy="0.8" stdDeviation="0.6" floodColor="#78350F" floodOpacity="0.4" />
+          <feDropShadow dx="0.5" dy="0.8" stdDeviation="0.6" floodColor="#92400E" floodOpacity="0.4" />
         </filter>
       </defs>
 
