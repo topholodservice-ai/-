@@ -108,7 +108,7 @@ export default function AnimatedWrench({ className = "w-8 h-8" }: { className?: 
 
       {/* Левый ключ */}
       <g className="wrench-l" filter="url(#wrenchShadow)">
-        <g transform="translate(24, 20) rotate(-25) scale(0.7)">
+        <g transform="translate(24, 20) rotate(-25) scale(1.4)">
           <path d="M -3,-4 L -3,14 Q -3,16 -1,16 L 1,16 Q 3,16 3,14 L 3,-4 Z" fill="url(#wrenchRed)" />
           <path d="M -1,-3 L -1,13 Q -1,14 0,14 L 1,14 Q 2,14 2,13 L 2,-3 Z" fill="url(#highlight)" opacity="0.6" />
           <g stroke="#7F1D1D" strokeWidth="0.3" opacity="0.5">
@@ -128,7 +128,7 @@ export default function AnimatedWrench({ className = "w-8 h-8" }: { className?: 
 
       {/* Правый ключ */}
       <g className="wrench-r" filter="url(#wrenchShadow)">
-        <g transform="translate(36, 20) rotate(25) scale(0.7)">
+        <g transform="translate(36, 20) rotate(25) scale(1.4)">
           <path d="M -3,-4 L -3,14 Q -3,16 -1,16 L 1,16 Q 3,16 3,14 L 3,-4 Z" fill="url(#wrenchRed)" />
           <path d="M -1,-3 L -1,13 Q -1,14 0,14 L 1,14 Q 2,14 2,13 L 2,-3 Z" fill="url(#highlight)" opacity="0.6" />
           <g stroke="#7F1D1D" strokeWidth="0.3" opacity="0.5">

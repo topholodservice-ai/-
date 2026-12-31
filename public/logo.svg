@@ -185,7 +185,7 @@
 
     <!-- Левый ключ (красный гаражный) -->
     <g class="wrench-left">
-      <g transform="translate(58, 88) rotate(-30) scale(0.9)">
+      <g transform="translate(58, 88) rotate(-30) scale(1.8)">
         <!-- Рукоятка -->
         <path d="M -3,-4 L -3,14 Q -3,16 -1,16 L 1,16 Q 3,16 3,14 L 3,-4 Z" fill="url(#wrenchRed)" />
         <!-- Блик на рукоятке -->
@@ -212,7 +212,7 @@
 
     <!-- Правый ключ (красный гаражный) -->
     <g class="wrench-right">
-      <g transform="translate(70, 88) rotate(30) scale(0.9)">
+      <g transform="translate(70, 88) rotate(30) scale(1.8)">
         <!-- Рукоятка -->
         <path d="M -3,-4 L -3,14 Q -3,16 -1,16 L 1,16 Q 3,16 3,14 L 3,-4 Z" fill="url(#wrenchRed)" />
         <!-- Блик на рукоятке -->
