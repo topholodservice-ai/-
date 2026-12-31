@@ -6,55 +6,31 @@
      aria-label="Ремонт рефрижераторного контейнера">
 
   <style>
-    .wrench-anim {
+    .wrench-left {
       transform-box: view-box;
-      transform-origin: 54px 92px;
-      animation: wrench-tighten 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      transform-origin: 58px 88px;
+      animation: wrench-clack-left 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
-
-    @keyframes wrench-tighten {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      10%      { transform: rotate(-10deg) scale(1.05); }
-      25%      { transform: rotate(6deg) scale(1.02); }
-      40%      { transform: rotate(-4deg) scale(1); }
-      55%      { transform: rotate(2deg) scale(1.03); }
-      70%      { transform: rotate(-1deg) scale(1); }
-      85%      { transform: rotate(0deg) scale(1.01); }
-    }
-
-    .wrench-anim path {
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
-      transition: filter 0.3s ease;
-    }
-
-    .reefer-icon:hover .wrench-anim {
-      animation: wrench-hover 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .reefer-icon:hover .wrench-anim path {
-      filter: drop-shadow(0 4px 8px rgba(230, 51, 42, 0.4));
-    }
-
-    @keyframes wrench-hover {
-      0%   { transform: rotate(0deg) scale(1); }
-      30%  { transform: rotate(-15deg) scale(1.1); }
-      60%  { transform: rotate(8deg) scale(1.05); }
-      100% { transform: rotate(0deg) scale(1); }
-    }
-
-    @keyframes snowflake-spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    #snowflake {
+    .wrench-right {
       transform-box: view-box;
-      transform-origin: 64px 56px;
-      animation: snowflake-spin 30s linear infinite;
-      opacity: 0.6;
+      transform-origin: 70px 88px;
+      animation: wrench-clack-right 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
-    @keyframes spark-fly {
+    @keyframes wrench-clack-left {
+      0%, 100% { transform: rotate(0deg); }
+      15%      { transform: rotate(12deg); }
+      30%      { transform: rotate(-3deg); }
+      45%      { transform: rotate(0deg); }
+    }
+    @keyframes wrench-clack-right {
+      0%, 100% { transform: rotate(0deg); }
+      15%      { transform: rotate(-12deg); }
+      30%      { transform: rotate(3deg); }
+      45%      { transform: rotate(0deg); }
+    }
+
+    @keyframes spark-burst {
       0% {
         opacity: 1;
         transform: translate(0, 0) scale(1);
@@ -64,68 +40,69 @@
         transform: translate(var(--tx), var(--ty)) scale(0);
       }
     }
-
     .spark {
-      animation: spark-fly 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+      animation: spark-burst 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
       opacity: 0;
     }
+    .spark:nth-child(1)  { --tx: -5px;  --ty: -8px;  animation-delay: 0.28s; }
+    .spark:nth-child(2)  { --tx: 4px;   --ty: -9px;  animation-delay: 0.30s; }
+    .spark:nth-child(3)  { --tx: -7px;  --ty: -5px;  animation-delay: 0.32s; }
+    .spark:nth-child(4)  { --tx: 6px;   --ty: -7px;  animation-delay: 0.29s; }
+    .spark:nth-child(5)  { --tx: -4px;  --ty: -10px; animation-delay: 0.31s; }
+    .spark:nth-child(6)  { --tx: 8px;   --ty: -6px;  animation-delay: 0.33s; }
+    .spark:nth-child(7)  { --tx: -6px;  --ty: -3px;  animation-delay: 0.27s; }
+    .spark:nth-child(8)  { --tx: 5px;   --ty: -8px;  animation-delay: 0.34s; }
+    .spark:nth-child(9)  { --tx: -8px;  --ty: -7px;  animation-delay: 0.30s; }
+    .spark:nth-child(10) { --tx: 7px;   --ty: -10px; animation-delay: 0.32s; }
+    .spark:nth-child(11) { --tx: -3px;  --ty: -9px;  animation-delay: 0.28s; }
+    .spark:nth-child(12) { --tx: 9px;   --ty: -5px;  animation-delay: 0.35s; }
+    .spark:nth-child(13) { --tx: -9px;  --ty: -6px;  animation-delay: 0.29s; }
+    .spark:nth-child(14) { --tx: 3px;   --ty: -11px; animation-delay: 0.31s; }
+    .spark:nth-child(15) { --tx: -5px;  --ty: -4px;  animation-delay: 0.33s; }
+    .spark:nth-child(16) { --tx: 6px;   --ty: -9px;  animation-delay: 0.27s; }
 
-    .spark:nth-child(1) { --tx: -4px; --ty: -6px; animation-delay: 0.1s; }
-    .spark:nth-child(2) { --tx: 3px; --ty: -7px; animation-delay: 0.2s; }
-    .spark:nth-child(3) { --tx: -5px; --ty: -3px; animation-delay: 0.3s; }
-    .spark:nth-child(4) { --tx: 4px; --ty: -5px; animation-delay: 0.4s; }
-    .spark:nth-child(5) { --tx: -3px; --ty: -8px; animation-delay: 0.5s; }
-    .spark:nth-child(6) { --tx: 5px; --ty: -4px; animation-delay: 0.6s; }
-    .spark:nth-child(7) { --tx: -6px; --ty: -2px; animation-delay: 0.7s; }
-    .spark:nth-child(8) { --tx: 2px; --ty: -6px; animation-delay: 0.8s; }
-
-    .spark-glow {
-      animation: spark-glow 0.7s ease-in-out infinite;
-      opacity: 0;
+    @keyframes snowflake-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    #snowflake {
+      transform-box: view-box;
+      transform-origin: 64px 56px;
+      animation: snowflake-spin 30s linear infinite;
+      opacity: 0.6;
     }
 
-    .spark-glow:nth-child(1) { animation-delay: 0.1s; }
-    .spark-glow:nth-child(2) { animation-delay: 0.3s; }
-    .spark-glow:nth-child(3) { animation-delay: 0.5s; }
-    .spark-glow:nth-child(4) { animation-delay: 0.2s; }
-    .spark-glow:nth-child(5) { animation-delay: 0.4s; }
-    .spark-glow:nth-child(6) { animation-delay: 0.6s; }
-
-    @keyframes spark-glow {
-      0%, 100% { opacity: 0; }
-      20%, 80% { opacity: 1; }
+    .reefer-icon:hover .wrench-left,
+    .reefer-icon:hover .wrench-right {
+      animation-duration: 0.8s;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .wrench-anim,
-      .reefer-icon:hover .wrench-anim,
-      #snowflake,
+      .wrench-left,
+      .wrench-right,
       .spark,
-      .spark-glow {
+      #snowflake {
         animation: none;
-      }
-      .wrench-anim path {
-        filter: none;
       }
     }
   </style>
 
-  <!-- Градиенты для стального ключа -->
+  <!-- Градиенты для красного ключа -->
   <defs>
-    <linearGradient id="wrenchMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stopColor="#6B7280" />
-      <stop offset="30%" stopColor="#9CA3AF" />
-      <stop offset="50%" stopColor="#D1D5DB" />
-      <stop offset="70%" stopColor="#9CA3AF" />
-      <stop offset="100%" stopColor="#4B5563" />
+    <linearGradient id="wrenchRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#DC2626" />
+      <stop offset="30%" stopColor="#EF4444" />
+      <stop offset="50%" stopColor="#F87171" />
+      <stop offset="70%" stopColor="#EF4444" />
+      <stop offset="100%" stopColor="#B91C1C" />
+    </linearGradient>
+    <linearGradient id="wrenchRedDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stopColor="#991B1B" />
+      <stop offset="100%" stopColor="#7F1D1D" />
     </linearGradient>
     <linearGradient id="wrenchHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stopColor="#F3F4F6" stop-opacity="0.7" />
+      <stop offset="0%" stopColor="#FCA5A5" stop-opacity="0.7" />
       <stop offset="50%" stopColor="#FFF" stop-opacity="0" />
-    </linearGradient>
-    <linearGradient id="wrenchInner" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stopColor="#374151" />
-      <stop offset="100%" stopColor="#1F2937" />
     </linearGradient>
     <filter id="wrenchShadow" x="-20%" y="-20%" width="140%" height="140%">
       <feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity="0.4" />
@@ -184,77 +161,80 @@
     <rect x="99" y="96.5" width="5" height="5" fill="#0B2559" stroke="none"/>
   </g>
 
-  <!-- 3. ГАЕЧНЫЙ КЛЮЧ (стволовой, увеличенный, с искрами) -->
-  <g class="wrench-anim" filter="url(#wrenchShadow)">
-    <!-- Свечение в точке контакта -->
-    <g class="spark-glow" fill="#FFD700">
-      <circle cx="68" cy="72" r="2" />
-      <circle cx="70" cy="70" r="1.8" />
-      <circle cx="66" cy="74" r="1.5" />
-      <circle cx="72" cy="72" r="1.7" />
-      <circle cx="68" cy="76" r="1.4" />
-      <circle cx="70" cy="74" r="1.9" />
-      <circle cx="65" cy="71" r="1.3" />
-      <circle cx="73" cy="73" r="1.6" />
-      <circle cx="67" cy="75" r="1.2" />
-      <circle cx="71" cy="71" r="1.5" />
-      <circle cx="69" cy="76" r="1.4" />
-      <circle cx="66" cy="72" r="1.1" />
-    </g>
-    <!-- Летающие жёлтые искры -->
+  <!-- 3. ДВА КРАСНЫХ КЛЮЧА (стучат друг об друга, разлетаются искры) -->
+  <g filter="url(#wrenchShadow)">
+    <!-- Жёлтые искры при ударе -->
     <g class="spark">
-      <circle cx="68" cy="72" r="0.7" fill="#FFD700" />
-      <circle cx="70" cy="70" r="0.6" fill="#FFA500" />
-      <circle cx="66" cy="74" r="0.5" fill="#FFD700" />
-      <circle cx="72" cy="72" r="0.6" fill="#FFD700" />
-      <circle cx="68" cy="76" r="0.5" fill="#FFA500" />
-      <circle cx="70" cy="74" r="0.7" fill="#FFD700" />
-      <circle cx="65" cy="71" r="0.5" fill="#FFD700" />
-      <circle cx="73" cy="73" r="0.6" fill="#FFA500" />
-      <circle cx="67" cy="75" r="0.4" fill="#FFD700" />
-      <circle cx="71" cy="71" r="0.5" fill="#FFD700" />
-      <circle cx="69" cy="76" r="0.5" fill="#FFA500" />
-      <circle cx="66" cy="72" r="0.4" fill="#FFD700" />
-      <circle cx="74" cy="70" r="0.5" fill="#FFD700" />
-      <circle cx="64" cy="73" r="0.4" fill="#FFA500" />
-      <circle cx="69" cy="69" r="0.6" fill="#FFD700" />
-      <circle cx="71" cy="75" r="0.5" fill="#FFD700" />
-      <circle cx="67" cy="70" r="0.4" fill="#FFA500" />
-      <circle cx="72" cy="76" r="0.5" fill="#FFD700" />
-      <circle cx="65" cy="75" r="0.4" fill="#FFD700" />
-      <circle cx="73" cy="71" r="0.5" fill="#FFA500" />
+      <circle cx="64" cy="84" r="0.8" fill="#FFD700" />
+      <circle cx="64" cy="84" r="0.6" fill="#FFA500" />
+      <circle cx="64" cy="84" r="0.7" fill="#FFD700" />
+      <circle cx="64" cy="84" r="0.5" fill="#FFA500" />
+      <circle cx="64" cy="84" r="0.8" fill="#FFD700" />
+      <circle cx="64" cy="84" r="0.6" fill="#FFA500" />
+      <circle cx="64" cy="84" r="0.7" fill="#FFD700" />
+      <circle cx="64" cy="84" r="0.5" fill="#FFA500" />
+      <circle cx="64" cy="84" r="0.8" fill="#FFD700" />
+      <circle cx="64" cy="84" r="0.6" fill="#FFA500" />
+      <circle cx="64" cy="84" r="0.7" fill="#FFD700" />
+      <circle cx="64" cy="84" r="0.5" fill="#FFA500" />
+      <circle cx="64" cy="84" r="0.8" fill="#FFD700" />
+      <circle cx="64" cy="84" r="0.6" fill="#FFA500" />
+      <circle cx="64" cy="84" r="0.7" fill="#FFD700" />
+      <circle cx="64" cy="84" r="0.5" fill="#FFA500" />
     </g>
-    <!-- Увеличенный стальной ключ автомеханика -->
-    <g transform="translate(73, 75) rotate(-45) scale(1.4)">
-      <!-- Основная форма ключа -->
-      <!-- Рукоятка (сужающаяся) -->
-      <path d="M -12,-2 L -12,10 Q -12,12 -10,12 L 10,12 Q 12,12 12,10 L 12,-2 Z" fill="url(#wrenchMetal)" />
-      <!-- Блик на рукоятке -->
-      <path d="M -10,-1 L -10,9 Q -10,10 -9,10 L 9,10 Q 10,10 10,9 L 10,-1 Z" fill="url(#wrenchHighlight)" opacity="0.6" />
-      <!-- Рифление на рукоятке -->
-      <g stroke="#374151" strokeWidth="0.4" opacity="0.5">
-        <line x1="-11" y1="0" x2="-11" y2="10" />
-        <line x1="-8" y1="0" x2="-8" y2="10" />
-        <line x1="-5" y1="0" x2="-5" y2="10" />
-        <line x1="-2" y1="0" x2="-2" y2="10" />
-        <line x1="1" y1="0" x2="1" y2="10" />
-        <line x1="4" y1="0" x2="4" y2="10" />
-        <line x1="7" y1="0" x2="7" y2="10" />
-        <line x1="10" y1="0" x2="10" y2="10" />
+
+    <!-- Левый ключ (красный гаражный) -->
+    <g class="wrench-left">
+      <g transform="translate(58, 88) rotate(-30) scale(0.9)">
+        <!-- Рукоятка -->
+        <path d="M -3,-4 L -3,14 Q -3,16 -1,16 L 1,16 Q 3,16 3,14 L 3,-4 Z" fill="url(#wrenchRed)" />
+        <!-- Блик на рукоятке -->
+        <path d="M -1,-3 L -1,13 Q -1,14 0,14 L 1,14 Q 2,14 2,13 L 2,-3 Z" fill="url(#wrenchHighlight)" opacity="0.6" />
+        <!-- Рифление -->
+        <g stroke="#7F1D1D" strokeWidth="0.3" opacity="0.5">
+          <line x1="-2" y1="0" x2="-2" y2="14" />
+          <line x1="-1" y1="0" x2="-1" y2="14" />
+          <line x1="0" y1="0" x2="0" y2="14" />
+          <line x1="1" y1="0" x2="1" y2="14" />
+          <line x1="2" y1="0" x2="2" y2="14" />
+        </g>
+        <!-- Рожковая головка -->
+        <path d="M -6,-4 L -6,-10 Q -6,-13 -3,-13 L 3,-13 Q 6,-13 6,-10 L 6,-4 Z" fill="url(#wrenchRed)" />
+        <!-- Внутренняя часть -->
+        <path d="M -4,-4 L -4,-9 Q -4,-11 -2,-11 L 2,-11 Q 4,-11 4,-9 L 4,-4 Z" fill="url(#wrenchRedDark)" />
+        <!-- Зубцы -->
+        <path d="M -6,-10 L -6,-13 Q -6,-14 -4,-14 L -3,-14 Q -2,-14 -2,-13 L -2,-10 Z" fill="url(#wrenchRed)" />
+        <path d="M 6,-10 L 6,-13 Q 6,-14 4,-14 L 3,-14 Q 2,-14 2,-13 L 2,-10 Z" fill="url(#wrenchRed)" />
+        <!-- Блик на головке -->
+        <path d="M -3,-9 L -3,-12 Q -3,-12.5 -2,-12.5 L 2,-12.5 Q 3,-12.5 3,-12 L 3,-9 Z" fill="url(#wrenchHighlight)" opacity="0.5" />
       </g>
-      <!-- Рожковая головка (верх) -->
-      <path d="M -8,-2 L -8,-8 Q -8,-12 -4,-12 L 4,-12 Q 8,-12 8,-8 L 8,-2 Z" fill="url(#wrenchMetal)" />
-      <!-- Внутренняя часть рожка -->
-      <path d="M -5,-2 L -5,-7 Q -5,-10 -2,-10 L 2,-10 Q 5,-10 5,-7 L 5,-2 Z" fill="url(#wrenchInner)" />
-      <!-- Зубцы рожка -->
-      <path d="M -8,-8 L -8,-12 Q -8,-14 -6,-14 L -4,-14 Q -2,-14 -2,-12 L -2,-8 Z" fill="url(#wrenchMetal)" />
-      <path d="M 8,-8 L 8,-12 Q 8,-14 6,-14 L 4,-14 Q 2,-14 2,-12 L 2,-8 Z" fill="url(#wrenchMetal)" />
-      <!-- Блик на рожке -->
-      <path d="M -6,-7 L -6,-11 Q -6,-12 -4,-12 L 4,-12 Q 6,-12 6,-11 L 6,-7 Z" fill="url(#wrenchHighlight)" opacity="0.4" />
-      <!-- Соединение рукоятки с рожком -->
-      <path d="M -8,-2 Q -8,0 -6,2 L 6,2 Q 8,0 8,-2 Z" fill="url(#wrenchMetal)" />
-      <!-- Тень под рожком -->
-      <path d="M -8,-2 L 8,-2 L 6,0 L -6,0 Z" fill="#1F2937" opacity="0.3" />
+    </g>
+
+    <!-- Правый ключ (красный гаражный) -->
+    <g class="wrench-right">
+      <g transform="translate(70, 88) rotate(30) scale(0.9)">
+        <!-- Рукоятка -->
+        <path d="M -3,-4 L -3,14 Q -3,16 -1,16 L 1,16 Q 3,16 3,14 L 3,-4 Z" fill="url(#wrenchRed)" />
+        <!-- Блик на рукоятке -->
+        <path d="M -1,-3 L -1,13 Q -1,14 0,14 L 1,14 Q 2,14 2,13 L 2,-3 Z" fill="url(#wrenchHighlight)" opacity="0.6" />
+        <!-- Рифление -->
+        <g stroke="#7F1D1D" strokeWidth="0.3" opacity="0.5">
+          <line x1="-2" y1="0" x2="-2" y2="14" />
+          <line x1="-1" y1="0" x2="-1" y2="14" />
+          <line x1="0" y1="0" x2="0" y2="14" />
+          <line x1="1" y1="0" x2="1" y2="14" />
+          <line x1="2" y1="0" x2="2" y2="14" />
+        </g>
+        <!-- Рожковая головка -->
+        <path d="M -6,-4 L -6,-10 Q -6,-13 -3,-13 L 3,-13 Q 6,-13 6,-10 L 6,-4 Z" fill="url(#wrenchRed)" />
+        <!-- Внутренняя часть -->
+        <path d="M -4,-4 L -4,-9 Q -4,-11 -2,-11 L 2,-11 Q 4,-11 4,-9 L 4,-4 Z" fill="url(#wrenchRedDark)" />
+        <!-- Зубцы -->
+        <path d="M -6,-10 L -6,-13 Q -6,-14 -4,-14 L -3,-14 Q -2,-14 -2,-13 L -2,-10 Z" fill="url(#wrenchRed)" />
+        <path d="M 6,-10 L 6,-13 Q 6,-14 4,-14 L 3,-14 Q 2,-14 2,-13 L 2,-10 Z" fill="url(#wrenchRed)" />
+        <!-- Блик на головке -->
+        <path d="M -3,-9 L -3,-12 Q -3,-12.5 -2,-12.5 L 2,-12.5 Q 3,-12.5 3,-12 L 3,-9 Z" fill="url(#wrenchHighlight)" opacity="0.5" />
+      </g>
     </g>
   </g>
 </svg>
