@@ -4,9 +4,9 @@ import {
   BadgeCheck,
   Settings,
   ShieldCheck,
-  Wrench,
   RefreshCw,
 } from "lucide-react";
+import AnimatedWrench from "@/components/AnimatedWrench";
 
 type Props = {
   advantage: Advantage;
@@ -18,7 +18,7 @@ const iconMap: Record<string, React.ReactNode> = {
   badge: <BadgeCheck className="w-7 h-7" strokeWidth={1.5} />,
   parts: <Settings className="w-7 h-7" strokeWidth={1.5} />,
   shield: <ShieldCheck className="w-7 h-7" strokeWidth={1.5} />,
-  wrench: <Wrench className="w-7 h-7" strokeWidth={1.5} />,
+  wrench: <AnimatedWrench className="w-7 h-7" />,
   cycle: <RefreshCw className="w-7 h-7" strokeWidth={1.5} />,
 };
 

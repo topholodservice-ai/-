@@ -3,7 +3,6 @@
 import { useState } from "react";
 import type { Service } from "@/app/types";
 import {
-  Wrench,
   ClipboardList,
   Search,
   Snowflake,
@@ -13,13 +12,14 @@ import {
   Truck,
   ChevronDown,
 } from "lucide-react";
+import AnimatedWrench from "@/components/AnimatedWrench";
 
 type Props = {
   service: Service;
 };
 
 const iconMap: Record<string, React.ReactNode> = {
-  wrench: <Wrench className="w-8 h-8" strokeWidth={1.5} />,
+  wrench: <AnimatedWrench className="w-8 h-8" />,
   clipboard: <ClipboardList className="w-8 h-8" strokeWidth={1.5} />,
   search: <Search className="w-8 h-8" strokeWidth={1.5} />,
   snowflake: <Snowflake className="w-8 h-8" strokeWidth={1.5} />,

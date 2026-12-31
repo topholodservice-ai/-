@@ -13,29 +13,55 @@
     }
 
     @keyframes wrench-tighten {
-      0%, 100% { transform: rotate(0deg); }
-      16%      { transform: rotate(-7deg); }
-      34%      { transform: rotate(4.5deg); }
-      50%      { transform: rotate(-2.5deg); }
-      64%      { transform: rotate(1deg); }
-      78%      { transform: rotate(0deg); }
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      10%      { transform: rotate(-10deg) scale(1.05); }
+      25%      { transform: rotate(6deg) scale(1.02); }
+      40%      { transform: rotate(-4deg) scale(1); }
+      55%      { transform: rotate(2deg) scale(1.03); }
+      70%      { transform: rotate(-1deg) scale(1); }
+      85%      { transform: rotate(0deg) scale(1.01); }
+    }
+
+    .wrench-anim path {
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+      transition: filter 0.3s ease;
     }
 
     .reefer-icon:hover .wrench-anim {
-      animation: wrench-hover 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: wrench-hover 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reefer-icon:hover .wrench-anim path {
+      filter: drop-shadow(0 4px 8px rgba(230, 51, 42, 0.4));
     }
 
     @keyframes wrench-hover {
-      0%   { transform: rotate(0deg); }
-      40%  { transform: rotate(-8deg); }
-      75%  { transform: rotate(5deg); }
-      100% { transform: rotate(0deg); }
+      0%   { transform: rotate(0deg) scale(1); }
+      30%  { transform: rotate(-15deg) scale(1.1); }
+      60%  { transform: rotate(8deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    @keyframes snowflake-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    #snowflake {
+      transform-box: view-box;
+      transform-origin: 64px 56px;
+      animation: snowflake-spin 30s linear infinite;
+      opacity: 0.6;
     }
 
     @media (prefers-reduced-motion: reduce) {
       .wrench-anim,
-      .reefer-icon:hover .wrench-anim {
+      .reefer-icon:hover .wrench-anim,
+      #snowflake {
         animation: none;
+      }
+      .wrench-anim path {
+        filter: none;
       }
     }
   </style>
