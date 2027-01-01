@@ -94,8 +94,8 @@ export default function AnimatedWrench({ className = "w-8 h-8" }: { className?: 
       <g className="wrench-l" filter="url(#wrenchShadow)">
         <g transform="translate(24, 20) rotate(-25) scale(1.4)">
           {/* Пламя */}
-          <path d="M -1.5 -10 Q 0 -14 1.5 -10 Q 0.8 -8 0 -7 Q -0.8 -8 -1.5 -10" fill="#FF6B00" opacity="0.9" />
-          <path d="M -0.8 -9 Q 0 -12 0.8 -9 Q 0.4 -8 0 -7.5 Q -0.4 -8 -0.8 -9" fill="#FFD700" />
+          <path d="M -1.5 -7 Q 0 -14 1.5 -7 Q 0.8 -8 0 -7 Q -0.8 -8 -1.5 -7" fill="#FF6B00" opacity="0.9" />
+          <path d="M -0.8 -7 Q 0 -12 0.8 -7 Q 0.4 -8 0 -7 Q -0.4 -8 -0.8 -7" fill="#FFD700" />
           {/* Сопло (медное) */}
           <path d="M -2 -7 L 2 -7 L 2.5 -5 L -2.5 -5 Z" fill="#B87333" />
           <path d="M -2.5 -5 L 2.5 -5 L 2.2 -4 L -2.2 -4 Z" fill="#A0522D" />
@@ -120,8 +120,8 @@ export default function AnimatedWrench({ className = "w-8 h-8" }: { className?: 
       <g className="wrench-r" filter="url(#wrenchShadow)">
         <g transform="translate(36, 20) rotate(25) scale(1.4)">
           {/* Пламя */}
-          <path d="M -1.5 -10 Q 0 -14 1.5 -10 Q 0.8 -8 0 -7 Q -0.8 -8 -1.5 -10" fill="#FF6B00" opacity="0.9" />
-          <path d="M -0.8 -9 Q 0 -12 0.8 -9 Q 0.4 -8 0 -7.5 Q -0.4 -8 -0.8 -9" fill="#FFD700" />
+          <path d="M -1.5 -7 Q 0 -14 1.5 -7 Q 0.8 -8 0 -7 Q -0.8 -8 -1.5 -7" fill="#FF6B00" opacity="0.9" />
+          <path d="M -0.8 -7 Q 0 -12 0.8 -7 Q 0.4 -8 0 -7 Q -0.4 -8 -0.8 -7" fill="#FFD700" />
           {/* Сопло (медное) */}
           <path d="M -2 -7 L 2 -7 L 2.5 -5 L -2.5 -5 Z" fill="#B87333" />
           <path d="M -2.5 -5 L 2.5 -5 L 2.2 -4 L -2.2 -4 Z" fill="#A0522D" />
