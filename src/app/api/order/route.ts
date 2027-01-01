@@ -72,7 +72,7 @@ export async function POST(request: Request) {
   try {
     // 1. Check Origin
     const origin = request.headers.get("origin") || "";
-    const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "https://topholodservice.ru";
+    const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "https://xn--80aaqqg.xn--p1ai";
     if (origin && origin !== ALLOWED_ORIGIN && !origin.startsWith("http://localhost")) {
       return NextResponse.json(
         { ok: false, error: "Запрещённый источник" },

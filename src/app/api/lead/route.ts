@@ -66,7 +66,7 @@ const SMTP_USER = process.env.SMTP_USER || "";
 const SMTP_PASS = process.env.SMTP_PASS || "";
 const EMAIL_FROM = process.env.EMAIL_FROM || "topholodservice@gmail.com";
 const EMAIL_TO = process.env.EMAIL_TO || "topholodservice@gmail.com";
-const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "https://topholodservice.ru";
+const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "https://xn--80aaqqg.xn--p1ai";
 
 const serviceOptions = [
   { value: "", label: "Выберите услугу" },
