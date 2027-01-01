@@ -13,7 +13,7 @@ export function middleware(request: NextRequest) {
     "Content-Security-Policy",
     [
       "default-src 'self'",
-      "script-src 'self' https://www.googletagmanager.com https://mc.yandex.ru https://tile.openstreetmap.org",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://mc.yandex.ru https://tile.openstreetmap.org",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: https://placehold.co https://tile.openstreetmap.org",
       "font-src 'self' https://fonts.gstatic.com",
