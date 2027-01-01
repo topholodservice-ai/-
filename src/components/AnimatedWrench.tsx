@@ -90,51 +90,55 @@ export default function AnimatedWrench({ className = "w-8 h-8" }: { className?: 
         <circle cx="30" cy="18" r="0.4" fill="#FFA500" />
       </g>
 
-      {/* Левый торцевой ключ */}
+      {/* Левая газовая горелка */}
       <g className="wrench-l" filter="url(#wrenchShadow)">
         <g transform="translate(24, 20) rotate(-25) scale(1.4)">
-          {/* Рукоятка */}
-          <rect x="-3" y="-2" width="6" height="16" rx="1" fill="#F59E0B" />
-          {/* Насечки на рукоятке */}
-          <g stroke="#D97706" strokeWidth="0.3" opacity="0.6">
-            <line x1="-2.5" y1="0" x2="2.5" y2="0" />
-            <line x1="-2.5" y1="2" x2="2.5" y2="2" />
-            <line x1="-2.5" y1="4" x2="2.5" y2="4" />
-            <line x1="-2.5" y1="6" x2="2.5" y2="6" />
-            <line x1="-2.5" y1="8" x2="2.5" y2="8" />
-            <line x1="-2.5" y1="10" x2="2.5" y2="10" />
-            <line x1="-2.5" y1="12" x2="2.5" y2="12" />
-          </g>
-          {/* Цилиндрическая головка */}
-          <circle cx="0" cy="-5.5" r="5" fill="#F59E0B" />
-          {/* Шестигранное отверстие */}
-          <polygon points="0,-8.5 2.6,-7 2.6,-4 0,-2.5 -2.6,-4 -2.6,-7" fill="#D97706" />
-          {/* Блик на головке */}
-          <path d="M -3,-9.5 A 5 5 0 0 1 3,-9.5" fill="none" stroke="#FDE68A" strokeWidth="0.5" opacity="0.5" />
+          {/* Пламя */}
+          <path d="M -1.5 -10 Q 0 -14 1.5 -10 Q 0.8 -8 0 -7 Q -0.8 -8 -1.5 -10" fill="#FF6B00" opacity="0.9" />
+          <path d="M -0.8 -9 Q 0 -12 0.8 -9 Q 0.4 -8 0 -7.5 Q -0.4 -8 -0.8 -9" fill="#FFD700" />
+          {/* Сопло (медное) */}
+          <path d="M -2 -7 L 2 -7 L 2.5 -5 L -2.5 -5 Z" fill="#B87333" />
+          <path d="M -2.5 -5 L 2.5 -5 L 2.2 -4 L -2.2 -4 Z" fill="#A0522D" />
+          {/* Баллон (красный цилиндр) */}
+          <rect x="-3" y="-4" width="6" height="8" rx="1" fill="#DC2626" />
+          {/* Блик на баллоне */}
+          <rect x="-2" y="-3.5" width="1.5" height="7" rx="0.8" fill="#EF4444" opacity="0.3" />
+          {/* Вентиль */}
+          <rect x="-1" y="-5.5" width="2" height="1.8" rx="0.3" fill="#374151" />
+          {/* Колесико */}
+          <circle cx="0" cy="-6.5" r="1.2" fill="#1F2937" />
+          <circle cx="0" cy="-6.5" r="0.7" fill="#374151" />
+          {/* Ручка колесика */}
+          <line x1="-1.8" y1="-6.5" x2="1.8" y2="-6.5" stroke="#1F2937" strokeWidth="0.6" />
+          <line x1="0" y1="-7.7" x2="0" y2="-5.3" stroke="#1F2937" strokeWidth="0.6" />
+          {/* Основание баллона */}
+          <path d="M -3 4 L 3 4 L 2.7 5 L -2.7 5 Z" fill="#B91C1C" />
         </g>
       </g>
 
-      {/* Правый торцевой ключ */}
+      {/* Правая газовая горелка */}
       <g className="wrench-r" filter="url(#wrenchShadow)">
         <g transform="translate(36, 20) rotate(25) scale(1.4)">
-          {/* Рукоятка */}
-          <rect x="-3" y="-2" width="6" height="16" rx="1" fill="#F59E0B" />
-          {/* Насечки на рукоятке */}
-          <g stroke="#D97706" strokeWidth="0.3" opacity="0.6">
-            <line x1="-2.5" y1="0" x2="2.5" y2="0" />
-            <line x1="-2.5" y1="2" x2="2.5" y2="2" />
-            <line x1="-2.5" y1="4" x2="2.5" y2="4" />
-            <line x1="-2.5" y1="6" x2="2.5" y2="6" />
-            <line x1="-2.5" y1="8" x2="2.5" y2="8" />
-            <line x1="-2.5" y1="10" x2="2.5" y2="10" />
-            <line x1="-2.5" y1="12" x2="2.5" y2="12" />
-          </g>
-          {/* Цилиндрическая головка */}
-          <circle cx="0" cy="-5.5" r="5" fill="#F59E0B" />
-          {/* Шестигранное отверстие */}
-          <polygon points="0,-8.5 2.6,-7 2.6,-4 0,-2.5 -2.6,-4 -2.6,-7" fill="#D97706" />
-          {/* Блик на головке */}
-          <path d="M -3,-9.5 A 5 5 0 0 1 3,-9.5" fill="none" stroke="#FDE68A" strokeWidth="0.5" opacity="0.5" />
+          {/* Пламя */}
+          <path d="M -1.5 -10 Q 0 -14 1.5 -10 Q 0.8 -8 0 -7 Q -0.8 -8 -1.5 -10" fill="#FF6B00" opacity="0.9" />
+          <path d="M -0.8 -9 Q 0 -12 0.8 -9 Q 0.4 -8 0 -7.5 Q -0.4 -8 -0.8 -9" fill="#FFD700" />
+          {/* Сопло (медное) */}
+          <path d="M -2 -7 L 2 -7 L 2.5 -5 L -2.5 -5 Z" fill="#B87333" />
+          <path d="M -2.5 -5 L 2.5 -5 L 2.2 -4 L -2.2 -4 Z" fill="#A0522D" />
+          {/* Баллон (красный цилиндр) */}
+          <rect x="-3" y="-4" width="6" height="8" rx="1" fill="#DC2626" />
+          {/* Блик на баллоне */}
+          <rect x="-2" y="-3.5" width="1.5" height="7" rx="0.8" fill="#EF4444" opacity="0.3" />
+          {/* Вентиль */}
+          <rect x="-1" y="-5.5" width="2" height="1.8" rx="0.3" fill="#374151" />
+          {/* Колесико */}
+          <circle cx="0" cy="-6.5" r="1.2" fill="#1F2937" />
+          <circle cx="0" cy="-6.5" r="0.7" fill="#374151" />
+          {/* Ручка колесика */}
+          <line x1="-1.8" y1="-6.5" x2="1.8" y2="-6.5" stroke="#1F2937" strokeWidth="0.6" />
+          <line x1="0" y1="-7.7" x2="0" y2="-5.3" stroke="#1F2937" strokeWidth="0.6" />
+          {/* Основание баллона */}
+          <path d="M -3 4 L 3 4 L 2.7 5 L -2.7 5 Z" fill="#B91C1C" />
         </g>
       </g>
     </svg>
