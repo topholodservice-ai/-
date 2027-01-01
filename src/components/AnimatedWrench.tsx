@@ -8,19 +8,6 @@ export default function AnimatedWrench({ className = "w-8 h-8" }: { className?: 
       className={className}
     >
       <defs>
-        {/* Жёлтый градиент */}
-        <linearGradient id="wrenchRed" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#F59E0B" />
-          <stop offset="100%" stopColor="#F59E0B" />
-        </linearGradient>
-        <linearGradient id="wrenchRedDark" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#D97706" />
-          <stop offset="100%" stopColor="#D97706" />
-        </linearGradient>
-        <linearGradient id="highlight" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#FDE68A" stopOpacity="0.5" />
-          <stop offset="50%" stopColor="#FDE68A" stopOpacity="0" />
-        </linearGradient>
         <filter id="wrenchShadow" x="-20%" y="-20%" width="140%" height="140%">
           <feDropShadow dx="0.5" dy="0.8" stdDeviation="0.6" floodColor="#92400E" floodOpacity="0.4" />
         </filter>
@@ -103,43 +90,51 @@ export default function AnimatedWrench({ className = "w-8 h-8" }: { className?: 
         <circle cx="30" cy="18" r="0.4" fill="#FFA500" />
       </g>
 
-      {/* Левый ключ */}
+      {/* Левый торцевой ключ */}
       <g className="wrench-l" filter="url(#wrenchShadow)">
         <g transform="translate(24, 20) rotate(-25) scale(1.4)">
-          <path d="M -3,-4 L -3,14 Q -3,16 -1,16 L 1,16 Q 3,16 3,14 L 3,-4 Z" fill="url(#wrenchRed)" />
-          <path d="M -1,-3 L -1,13 Q -1,14 0,14 L 1,14 Q 2,14 2,13 L 2,-3 Z" fill="url(#highlight)" opacity="0.6" />
-          <g stroke="#78350F" strokeWidth="0.3" opacity="0.5">
-            <line x1="-2" y1="0" x2="-2" y2="14" />
-            <line x1="-1" y1="0" x2="-1" y2="14" />
-            <line x1="0" y1="0" x2="0" y2="14" />
-            <line x1="1" y1="0" x2="1" y2="14" />
-            <line x1="2" y1="0" x2="2" y2="14" />
+          {/* Рукоятка */}
+          <rect x="-3" y="-2" width="6" height="16" rx="1" fill="#F59E0B" />
+          {/* Насечки на рукоятке */}
+          <g stroke="#D97706" strokeWidth="0.3" opacity="0.6">
+            <line x1="-2.5" y1="0" x2="2.5" y2="0" />
+            <line x1="-2.5" y1="2" x2="2.5" y2="2" />
+            <line x1="-2.5" y1="4" x2="2.5" y2="4" />
+            <line x1="-2.5" y1="6" x2="2.5" y2="6" />
+            <line x1="-2.5" y1="8" x2="2.5" y2="8" />
+            <line x1="-2.5" y1="10" x2="2.5" y2="10" />
+            <line x1="-2.5" y1="12" x2="2.5" y2="12" />
           </g>
-          <path d="M -6,-4 L -6,-10 Q -6,-13 -3,-13 L 3,-13 Q 6,-13 6,-10 L 6,-4 Z" fill="url(#wrenchRed)" />
-          <path d="M -4,-4 L -4,-9 Q -4,-11 -2,-11 L 2,-11 Q 4,-11 4,-9 L 4,-4 Z" fill="url(#wrenchRedDark)" />
-          <path d="M -6,-10 L -6,-13 Q -6,-14 -4,-14 L -3,-14 Q -2,-14 -2,-13 L -2,-10 Z" fill="url(#wrenchRed)" />
-          <path d="M 6,-10 L 6,-13 Q 6,-14 4,-14 L 3,-14 Q 2,-14 2,-13 L 2,-10 Z" fill="url(#wrenchRed)" />
-          <path d="M -3,-9 L -3,-12 Q -3,-12.5 -2,-12.5 L 2,-12.5 Q 3,-12.5 3,-12 L 3,-9 Z" fill="url(#highlight)" opacity="0.5" />
+          {/* Цилиндрическая головка */}
+          <circle cx="0" cy="-5.5" r="5" fill="#F59E0B" />
+          {/* Шестигранное отверстие */}
+          <polygon points="0,-8.5 2.6,-7 2.6,-4 0,-2.5 -2.6,-4 -2.6,-7" fill="#D97706" />
+          {/* Блик на головке */}
+          <path d="M -3,-9.5 A 5 5 0 0 1 3,-9.5" fill="none" stroke="#FDE68A" strokeWidth="0.5" opacity="0.5" />
         </g>
       </g>
 
-      {/* Правый ключ */}
+      {/* Правый торцевой ключ */}
       <g className="wrench-r" filter="url(#wrenchShadow)">
         <g transform="translate(36, 20) rotate(25) scale(1.4)">
-          <path d="M -3,-4 L -3,14 Q -3,16 -1,16 L 1,16 Q 3,16 3,14 L 3,-4 Z" fill="url(#wrenchRed)" />
-          <path d="M -1,-3 L -1,13 Q -1,14 0,14 L 1,14 Q 2,14 2,13 L 2,-3 Z" fill="url(#highlight)" opacity="0.6" />
-          <g stroke="#78350F" strokeWidth="0.3" opacity="0.5">
-            <line x1="-2" y1="0" x2="-2" y2="14" />
-            <line x1="-1" y1="0" x2="-1" y2="14" />
-            <line x1="0" y1="0" x2="0" y2="14" />
-            <line x1="1" y1="0" x2="1" y2="14" />
-            <line x1="2" y1="0" x2="2" y2="14" />
+          {/* Рукоятка */}
+          <rect x="-3" y="-2" width="6" height="16" rx="1" fill="#F59E0B" />
+          {/* Насечки на рукоятке */}
+          <g stroke="#D97706" strokeWidth="0.3" opacity="0.6">
+            <line x1="-2.5" y1="0" x2="2.5" y2="0" />
+            <line x1="-2.5" y1="2" x2="2.5" y2="2" />
+            <line x1="-2.5" y1="4" x2="2.5" y2="4" />
+            <line x1="-2.5" y1="6" x2="2.5" y2="6" />
+            <line x1="-2.5" y1="8" x2="2.5" y2="8" />
+            <line x1="-2.5" y1="10" x2="2.5" y2="10" />
+            <line x1="-2.5" y1="12" x2="2.5" y2="12" />
           </g>
-          <path d="M -6,-4 L -6,-10 Q -6,-13 -3,-13 L 3,-13 Q 6,-13 6,-10 L 6,-4 Z" fill="url(#wrenchRed)" />
-          <path d="M -4,-4 L -4,-9 Q -4,-11 -2,-11 L 2,-11 Q 4,-11 4,-9 L 4,-4 Z" fill="url(#wrenchRedDark)" />
-          <path d="M -6,-10 L -6,-13 Q -6,-14 -4,-14 L -3,-14 Q -2,-14 -2,-13 L -2,-10 Z" fill="url(#wrenchRed)" />
-          <path d="M 6,-10 L 6,-13 Q 6,-14 4,-14 L 3,-14 Q 2,-14 2,-13 L 2,-10 Z" fill="url(#wrenchRed)" />
-          <path d="M -3,-9 L -3,-12 Q -3,-12.5 -2,-12.5 L 2,-12.5 Q 3,-12.5 3,-12 L 3,-9 Z" fill="url(#highlight)" opacity="0.5" />
+          {/* Цилиндрическая головка */}
+          <circle cx="0" cy="-5.5" r="5" fill="#F59E0B" />
+          {/* Шестигранное отверстие */}
+          <polygon points="0,-8.5 2.6,-7 2.6,-4 0,-2.5 -2.6,-4 -2.6,-7" fill="#D97706" />
+          {/* Блик на головке */}
+          <path d="M -3,-9.5 A 5 5 0 0 1 3,-9.5" fill="none" stroke="#FDE68A" strokeWidth="0.5" opacity="0.5" />
         </g>
       </g>
     </svg>
