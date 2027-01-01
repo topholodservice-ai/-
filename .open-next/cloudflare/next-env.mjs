@@ -1,0 +1,3 @@
+export const production = {"SMTP_HOST":"smtp.gmail.com","SMTP_PORT":"587","SMTP_USER":"topholodservice@gmail.com","SMTP_PASS":"awiggaotafwrrvap","EMAIL_FROM":"ТопХолодСервис <topholodservice@gmail.com>","EMAIL_TO":"topholodservice@gmail.com","ALLOWED_ORIGIN":"https://xn--80aaqqg.xn--p1ai"};
+export const development = {"SMTP_HOST":"smtp.gmail.com","SMTP_PORT":"587","SMTP_USER":"topholodservice@gmail.com","SMTP_PASS":"awiggaotafwrrvap","EMAIL_FROM":"ТопХолодСервис <topholodservice@gmail.com>","EMAIL_TO":"topholodservice@gmail.com","ALLOWED_ORIGIN":"https://xn--80aaqqg.xn--p1ai"};
+export const test = {};

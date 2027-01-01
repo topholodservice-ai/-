@@ -63,7 +63,7 @@ export default function Header() {
             <img
               src="/logo.svg"
               alt="ТопХолодСервис"
-              className="w-9 h-9 text-primary-500 group-hover:text-primary-600 transition-colors"
+              className="w-12 h-12 text-primary-500 group-hover:text-primary-600 transition-colors"
             />
             <div className="flex flex-col">
               <span className="text-lg lg:text-xl font-bold text-slate-900 leading-tight">

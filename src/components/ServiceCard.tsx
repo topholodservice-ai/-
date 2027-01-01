@@ -18,7 +18,7 @@ type Props = {
 };
 
 const iconMap: Record<string, React.ReactNode> = {
-  wrench: <img src="/logo.svg" alt="" className="w-10 h-10" />,
+  wrench: <img src="/logo.svg" alt="" className="w-16 h-16" />,
   clipboard: <ClipboardList className="w-8 h-8" strokeWidth={1.5} />,
   search: <Search className="w-8 h-8" strokeWidth={1.5} />,
   snowflake: <Snowflake className="w-8 h-8" strokeWidth={1.5} />,

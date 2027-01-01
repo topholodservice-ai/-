@@ -56,7 +56,7 @@ export default function AnimatedSplash() {
           <img
             src="/logo.svg"
             alt="ТопХолодСервис"
-            className="w-32 h-32 lg:w-40 lg:h-40 mx-auto drop-shadow-2xl"
+            className="w-48 h-48 lg:w-60 lg:h-60 mx-auto drop-shadow-2xl"
           />
         </div>
 

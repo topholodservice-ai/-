@@ -28,7 +28,7 @@ export default function Footer() {
               <img
                 src="/logo.svg"
                 alt="ТопХолодСервис"
-                className="w-8 h-8 text-primary-400"
+                className="w-12 h-12 text-primary-400"
               />
               <span className="text-lg font-bold text-white">ТопХолодСервис</span>
             </div>

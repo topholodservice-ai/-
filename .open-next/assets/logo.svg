@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 200 200"
+     width="200" height="200"
+     class="reefer-icon"
+     role="img"
+     aria-label="Ремонт рефрижераторного контейнера">
+
+  <style>
+    .wrench {
+      transform-box: view-box;
+      transform-origin: 100px 130px;
+      animation: wrench-clack 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes wrench-clack {
+      0%, 100% { transform: rotate(0deg); }
+      10%      { transform: rotate(-8deg); }
+      20%      { transform: rotate(6deg); }
+      30%      { transform: rotate(-4deg); }
+      40%      { transform: rotate(2deg); }
+      50%      { transform: rotate(0deg); }
+    }
+
+    @keyframes spark-burst {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(0);
+      }
+    }
+    .spark {
+      animation: spark-burst 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+      opacity: 0;
+    }
+    .spark:nth-child(1)  { --tx: -5px;  --ty: -8px;  animation-delay: 0.28s; }
+    .spark:nth-child(2)  { --tx: 4px;   --ty: -9px;  animation-delay: 0.30s; }
+    .spark:nth-child(3)  { --tx: -7px;  --ty: -5px;  animation-delay: 0.32s; }
+    .spark:nth-child(4)  { --tx: 6px;   --ty: -7px;  animation-delay: 0.29s; }
+    .spark:nth-child(5)  { --tx: -4px;  --ty: -10px; animation-delay: 0.31s; }
+    .spark:nth-child(6)  { --tx: 8px;   --ty: -6px;  animation-delay: 0.33s; }
+    .spark:nth-child(7)  { --tx: -6px;  --ty: -3px;  animation-delay: 0.27s; }
+    .spark:nth-child(8)  { --tx: 5px;   --ty: -8px;  animation-delay: 0.34s; }
+    .spark:nth-child(9)  { --tx: -8px;  --ty: -7px;  animation-delay: 0.30s; }
+    .spark:nth-child(10) { --tx: 7px;   --ty: -10px; animation-delay: 0.32s; }
+    .spark:nth-child(11) { --tx: -3px;  --ty: -9px;  animation-delay: 0.28s; }
+    .spark:nth-child(12) { --tx: 9px;   --ty: -5px;  animation-delay: 0.35s; }
+    .spark:nth-child(13) { --tx: -9px;  --ty: -6px;  animation-delay: 0.29s; }
+    .spark:nth-child(14) { --tx: 3px;   --ty: -11px; animation-delay: 0.31s; }
+    .spark:nth-child(15) { --tx: -5px;  --ty: -4px;  animation-delay: 0.33s; }
+    .spark:nth-child(16) { --tx: 6px;   --ty: -9px;  animation-delay: 0.27s; }
+
+    @keyframes snowflake-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50%      { transform: scale(1.05); opacity: 1; }
+    }
+    #snowflake {
+      transform-box: view-box;
+      transform-origin: 100px 50px;
+      animation: snowflake-pulse 3s ease-in-out infinite;
+    }
+
+    .reefer-icon:hover .wrench {
+      animation-duration: 1s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wrench,
+      .spark,
+      #snowflake {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Белый фон с закруглёнными углами -->
+  <rect x="10" y="10" width="180" height="180" rx="30" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- 1. СНЕЖИНКА (верхний элемент) -->
+  <g id="snowflake" fill="#0EA5E9" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="100" y1="20" x2="100" y2="75"/>
+    <line x1="100" y1="35" x2="80" y2="20"/>
+    <line x1="100" y1="35" x2="120" y2="20"/>
+    <line x1="100" y1="48" x2="75" y2="30"/>
+    <line x1="100" y1="48" x2="125" y2="30"/>
+    <line x1="100" y1="60" x2="78" y2="45"/>
+    <line x1="100" y1="60" x2="122" y2="45"/>
+    <circle cx="80" cy="20" r="3" fill="#0EA5E9" stroke="none"/>
+    <circle cx="120" cy="20" r="3" fill="#0EA5E9" stroke="none"/>
+    <circle cx="75" cy="30" r="2.5" fill="#0EA5E9" stroke="none"/>
+    <circle cx="125" cy="30" r="2.5" fill="#0EA5E9" stroke="none"/>
+  </g>
+
+  <!-- 2. РЕФКОНТЕЙНЕР (средний элемент) -->
+  <g stroke="#0C4A6E" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="45" y="75" width="110" height="75" rx="3" fill="#3B82F6"/>
+    <g stroke="#0C4A6E" stroke-width="1.5" fill="#93C5FD">
+      <rect x="52" y="78" width="12" height="69"/>
+      <rect x="68" y="79" width="12" height="68" fill="#1E40AF"/>
+      <rect x="84" y="80" width="12" height="67" fill="#93C5FD"/>
+      <rect x="100" y="81" width="12" height="66" fill="#1E40AF"/>
+      <rect x="116" y="82" width="12" height="65" fill="#93C5FD"/>
+      <rect x="132" y="83" width="12" height="64" fill="#1E40AF"/>
+    </g>
+    <rect x="50" y="95" width="30" height="35" rx="2" fill="#FFFFFF" stroke-width="2"/>
+    <circle cx="65" cy="112" r="10" fill="#DBEAFE" stroke-width="2"/>
+    <circle cx="65" cy="112" r="6" fill="none" stroke-width="1.5"/>
+    <circle cx="65" cy="112" r="2.5" fill="#FFFFFF" stroke-width="1.5"/>
+    <g stroke="#0C4A6E" stroke-width="1" stroke-linecap="round">
+      <line x1="65" y1="102" x2="65" y2="122"/>
+      <line x1="55" y1="112" x2="75" y2="112"/>
+      <line x1="58" y1="105" x2="72" y2="119"/>
+      <line x1="72" y1="105" x2="58" y2="119"/>
+    </g>
+    <rect x="45" y="145" width="110" height="5" fill="#0C4A6E" stroke="none"/>
+    <rect x="42" y="72" width="6" height="6" fill="#0C4A6E" stroke="none"/>
+    <rect x="152" y="72" width="6" height="6" fill="#0C4A6E" stroke="none"/>
+    <rect x="42" y="145" width="6" height="6" fill="#0C4A6E" stroke="none"/>
+    <rect x="152" y="145" width="6" height="6" fill="#0C4A6E" stroke="none"/>
+  </g>
+
+  <!-- 3. КРАСНЫЙ КЛЮЧ (передний элемент с анимацией) -->
+  <g filter="url(#wrenchShadow)">
+    <g class="spark">
+      <circle cx="100" cy="130" r="0.8" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.6" fill="#FFA500"/>
+      <circle cx="100" cy="130" r="0.7" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.5" fill="#FFA500"/>
+      <circle cx="100" cy="130" r="0.8" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.6" fill="#FFA500"/>
+      <circle cx="100" cy="130" r="0.7" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.5" fill="#FFA500"/>
+      <circle cx="100" cy="130" r="0.8" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.6" fill="#FFA500"/>
+      <circle cx="100" cy="130" r="0.7" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.5" fill="#FFA500"/>
+      <circle cx="100" cy="130" r="0.8" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.6" fill="#FFA500"/>
+      <circle cx="100" cy="130" r="0.7" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.5" fill="#FFA500"/>
+    </g>
+
+    <g class="wrench" transform="translate(100, 130) rotate(-35) scale(1.2)">
+      <rect x="-5" y="-5" width="10" height="55" rx="2" fill="#DC2626"/>
+      <rect x="-4" y="0" width="8" height="45" rx="1" fill="#B91C1C" opacity="0.3"/>
+      <path d="M -12 -5 L 12 -5 L 12 -15 Q 12 -22 5 -22 L -5 -22 Q -12 -22 -12 -15 Z" fill="#DC2626"/>
+      <path d="M -5 -22 L 5 -22 L 5 -15 L -5 -15 Z" fill="#F59E0B"/>
+      <path d="M -9 50 L 9 50 L 9 58 Q 9 64 3 64 L -3 64 Q -9 64 -9 58 Z" fill="#DC2626"/>
+      <path d="M -3 64 L 3 64 L 3 58 L -3 58 Z" fill="#F59E0B"/>
+      <rect x="-2" y="5" width="3" height="35" rx="1" fill="#FCA5A5" opacity="0.4"/>
+    </g>
+  </g>
+
+  <defs>
+    <filter id="wrenchShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "/api/lead/route": "/api/lead",
+  "/api/order/route": "/api/order",
+  "/_not-found/page": "/_not-found",
+  "/robots.txt/route": "/robots.txt",
+  "/sitemap.xml/route": "/sitemap.xml",
+  "/cart/page": "/cart",
+  "/catalog/page": "/catalog",
+  "/cases/page": "/cases",
+  "/contacts/page": "/contacts",
+  "/page": "/",
+  "/about/page": "/about",
+  "/services/page": "/services"
+}
