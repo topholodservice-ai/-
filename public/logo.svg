@@ -1,33 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 128 128"
-     width="128" height="128"
+     viewBox="0 0 200 200"
+     width="200" height="200"
      class="reefer-icon"
      role="img"
      aria-label="Ремонт рефрижераторного контейнера">
 
   <style>
-    .wrench-left {
+    .wrench {
       transform-box: view-box;
-      transform-origin: 58px 88px;
-      animation: wrench-clack-left 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    }
-    .wrench-right {
-      transform-box: view-box;
-      transform-origin: 70px 88px;
-      animation: wrench-clack-right 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      transform-origin: 100px 130px;
+      animation: wrench-clack 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
-    @keyframes wrench-clack-left {
+    @keyframes wrench-clack {
       0%, 100% { transform: rotate(0deg); }
-      15%      { transform: rotate(12deg); }
-      30%      { transform: rotate(-3deg); }
-      45%      { transform: rotate(0deg); }
-    }
-    @keyframes wrench-clack-right {
-      0%, 100% { transform: rotate(0deg); }
-      15%      { transform: rotate(-12deg); }
-      30%      { transform: rotate(3deg); }
-      45%      { transform: rotate(0deg); }
+      10%      { transform: rotate(-8deg); }
+      20%      { transform: rotate(6deg); }
+      30%      { transform: rotate(-4deg); }
+      40%      { transform: rotate(2deg); }
+      50%      { transform: rotate(0deg); }
     }
 
     @keyframes spark-burst {
@@ -61,25 +52,22 @@
     .spark:nth-child(15) { --tx: -5px;  --ty: -4px;  animation-delay: 0.33s; }
     .spark:nth-child(16) { --tx: 6px;   --ty: -9px;  animation-delay: 0.27s; }
 
-    @keyframes snowflake-spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    @keyframes snowflake-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50%      { transform: scale(1.05); opacity: 1; }
     }
     #snowflake {
       transform-box: view-box;
-      transform-origin: 64px 56px;
-      animation: snowflake-spin 30s linear infinite;
-      opacity: 0.6;
+      transform-origin: 100px 50px;
+      animation: snowflake-pulse 3s ease-in-out infinite;
     }
 
-    .reefer-icon:hover .wrench-left,
-    .reefer-icon:hover .wrench-right {
-      animation-duration: 0.8s;
+    .reefer-icon:hover .wrench {
+      animation-duration: 1s;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .wrench-left,
-      .wrench-right,
+      .wrench,
       .spark,
       #snowflake {
         animation: none;
@@ -87,149 +75,111 @@
     }
   </style>
 
-  <!-- Градиенты для жёлтого ключа -->
+  <!-- 1. СНЕЖИНКА (верхний элемент) -->
+  <g id="snowflake" fill="#0EA5E9">
+    <path d="M100 15 V85"/>
+    <path d="M85 25 L100 40 L115 25"/>
+    <path d="M80 35 L100 50 L120 35"/>
+    <path d="M75 45 L100 60 L125 45"/>
+    <path d="M85 55 L100 65 L115 55"/>
+    <path d="M100 55 V85"/>
+    <path d="M90 30 L95 35 L90 40 L85 35 Z"/>
+    <path d="M110 30 L105 35 L110 40 L115 35 Z"/>
+    <path d="M85 40 L90 45 L85 50 L80 45 Z"/>
+    <path d="M115 40 L110 45 L115 50 L120 45 Z"/>
+  </g>
+
+  <!-- 2. РЕФКОНТЕЙНЕР (средний элемент) -->
+  <g stroke="#0C4A6E" stroke-width="2" stroke-linejoin="round">
+    <!-- Основной корпус контейнера -->
+    <polygon points="55,70 145,85 145,155 55,140" fill="#3B82F6"/>
+    
+    <!-- Ребристая структура -->
+    <g stroke="#0C4A6E" stroke-width="1.5">
+      <polygon points="62,72 72,74 72,141 62,139" fill="#93C5FD"/>
+      <polygon points="78,75 88,77 88,142 78,140" fill="#1E40AF"/>
+      <polygon points="94,78 104,80 104,143 94,141" fill="#93C5FD"/>
+      <polygon points="110,81 120,83 120,144 110,142" fill="#1E40AF"/>
+      <polygon points="126,84 138,86 138,145 126,143" fill="#93C5FD"/>
+    </g>
+    
+    <!-- Блок охлаждения (левая сторона) -->
+    <rect x="60" y="90" width="35" height="40" rx="3" fill="#FFFFFF" stroke-width="2"/>
+    
+    <!-- Вентилятор -->
+    <circle cx="77" cy="110" r="12" fill="#DBEAFE" stroke-width="2"/>
+    <circle cx="77" cy="110" r="8" fill="none" stroke-width="1.5"/>
+    <circle cx="77" cy="110" r="3" fill="#FFFFFF" stroke-width="1.5"/>
+    
+    <!-- Лопатки вентилятора -->
+    <g stroke="#0C4A6E" stroke-width="1.2" stroke-linecap="round">
+      <line x1="77" y1="98" x2="77" y2="122"/>
+      <line x1="65" y1="110" x2="89" y2="110"/>
+      <line x1="68.5" y1="101.5" x2="85.5" y2="118.5"/>
+      <line x1="85.5" y1="101.5" x2="68.5" y2="118.5"/>
+    </g>
+    
+    <!-- Нижняя рама -->
+    <polygon points="55,138 145,153 145,158 55,143" fill="#0C4A6E"/>
+    
+    <!-- Угловые крепёжные элементы -->
+    <rect x="52" y="68" width="6" height="6" fill="#0C4A6E" stroke="none"/>
+    <rect x="142" y="83" width="6" height="6" fill="#0C4A6E" stroke="none"/>
+    <rect x="52" y="138" width="6" height="6" fill="#0C4A6E" stroke="none"/>
+    <rect x="142" y="153" width="6" height="6" fill="#0C4A6E" stroke="none"/>
+  </g>
+
+  <!-- 3. КРАСНЫЙ КЛЮЧ (передний элемент с анимацией) -->
+  <g filter="url(#wrenchShadow)">
+    <!-- Искры в точке удара -->
+    <g class="spark">
+      <circle cx="100" cy="130" r="0.8" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.6" fill="#FFA500"/>
+      <circle cx="100" cy="130" r="0.7" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.5" fill="#FFA500"/>
+      <circle cx="100" cy="130" r="0.8" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.6" fill="#FFA500"/>
+      <circle cx="100" cy="130" r="0.7" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.5" fill="#FFA500"/>
+      <circle cx="100" cy="130" r="0.8" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.6" fill="#FFA500"/>
+      <circle cx="100" cy="130" r="0.7" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.5" fill="#FFA500"/>
+      <circle cx="100" cy="130" r="0.8" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.6" fill="#FFA500"/>
+      <circle cx="100" cy="130" r="0.7" fill="#FFD700"/>
+      <circle cx="100" cy="130" r="0.5" fill="#FFA500"/>
+    </g>
+
+    <!-- Красный рожковый ключ -->
+    <g class="wrench" transform="translate(100, 130) rotate(-35) scale(1.2)">
+      <!-- Основная рукоятка -->
+      <rect x="-5" y="-5" width="10" height="55" rx="2" fill="#DC2626"/>
+      
+      <!-- Усиление рукоятки -->
+      <rect x="-4" y="0" width="8" height="45" rx="1" fill="#B91C1C" opacity="0.3"/>
+      
+      <!-- Верхняя открытая головка -->
+      <path d="M -12 -5 L 12 -5 L 12 -15 Q 12 -22 5 -22 L -5 -22 Q -12 -22 -12 -15 Z" fill="#DC2626"/>
+      
+      <!-- Вырез верхней головки -->
+      <path d="M -5 -22 L 5 -22 L 5 -15 L -5 -15 Z" fill="#F59E0B"/>
+      
+      <!-- Нижняя открытая головка -->
+      <path d="M -9 50 L 9 50 L 9 58 Q 9 64 3 64 L -3 64 Q -9 64 -9 58 Z" fill="#DC2626"/>
+      
+      <!-- Вырез нижней головки -->
+      <path d="M -3 64 L 3 64 L 3 58 L -3 58 Z" fill="#F59E0B"/>
+      
+      <!-- Блик на рукоятке -->
+      <rect x="-2" y="5" width="3" height="35" rx="1" fill="#FCA5A5" opacity="0.4"/>
+    </g>
+  </g>
+
+  <!-- Тень для ключа -->
   <defs>
-    <linearGradient id="wrenchRed" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stopColor="#F59E0B" />
-      <stop offset="100%" stopColor="#F59E0B" />
-    </linearGradient>
-    <linearGradient id="wrenchRedDark" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stopColor="#D97706" />
-      <stop offset="100%" stopColor="#D97706" />
-    </linearGradient>
-    <linearGradient id="wrenchHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stopColor="#FDE68A" stop-opacity="0.5" />
-      <stop offset="50%" stopColor="#FDE68A" stop-opacity="0" />
-    </linearGradient>
-    <filter id="wrenchShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="1" dy="2" stdDeviation="1.5" flood-color="#92400E" flood-opacity="0.4" />
+    <filter id="wrenchShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#000000" flood-opacity="0.3"/>
     </filter>
   </defs>
-
-  <!-- 1. СНЕЖИНКА (задний слой) -->
-  <g id="snowflake" fill="none" stroke="#0088FF" stroke-width="5"
-     stroke-linecap="round" stroke-linejoin="round">
-    <path d="M64 14 V50"/>
-    <path d="M55 21 L64 29 L73 21"/>
-    <path d="M53 31 L64 40 L75 31"/>
-    <path d="M56 46 L26 34"/>
-    <path d="M34 29 L31 37 L26 34"/>
-    <path d="M39 40 L36 46 L30 43"/>
-    <path d="M72 46 L100 34"/>
-    <path d="M90 29 L94 37 L100 34"/>
-    <path d="M84 40 L88 46 L94 43"/>
-    <path d="M34 72 L26 67 M34 76 L26 81" stroke-width="4.5"/>
-  </g>
-
-  <!-- 2. РЕФКОНТЕЙНЕР (средний слой) -->
-  <g id="container" stroke="#0B2559" stroke-width="2.5" stroke-linejoin="round">
-    <polygon points="68,50 102,57 102,99 68,96" fill="#1268DC"/>
-    <g stroke="#0B2559" stroke-width="1.8">
-      <polygon points="72,51 77,52 77,96.5 72,96" fill="#5CA8FF"/>
-      <polygon points="80,52.5 85,53.5 85,97 80,96.5" fill="#0A48A8"/>
-      <polygon points="88,54 92,55 92,97.5 88,97" fill="#5CA8FF"/>
-      <polygon points="95,55.5 99,56.5 99,98 95,97.5" fill="#0A48A8"/>
-    </g>
-    <polygon points="68,94 102,97 102,101 68,98" fill="#0B2559"/>
-    <polygon points="34,56 68,50 68,96 34,102" fill="#F5FAFF"/>
-    <polygon points="37,60 46,58.5 46,66 37,67.5" fill="#0088FF" stroke-width="2"/>
-    <g stroke="#0B2559" stroke-width="1.8" stroke-linecap="round">
-      <line x1="49" y1="60" x2="63" y2="57.8"/>
-      <line x1="49" y1="63" x2="63" y2="60.8"/>
-      <line x1="49" y1="66" x2="63" y2="63.8"/>
-    </g>
-    <polygon points="37,71 63,67 63,91 37,95" fill="#FFFFFF" stroke-width="2"/>
-    <circle cx="50" cy="81" r="9.5" fill="#E8F3FF" stroke="#0B2559" stroke-width="2.2"/>
-    <circle cx="50" cy="81" r="6" fill="none" stroke="#0B2559" stroke-width="1.5"/>
-    <circle cx="50" cy="81" r="2.4" fill="#FFFFFF" stroke="#0B2559" stroke-width="1.8"/>
-    <g stroke="#0B2559" stroke-width="1.4" stroke-linecap="round">
-      <line x1="50" y1="71.5" x2="50" y2="90.5"/>
-      <line x1="40.5" y1="81" x2="59.5" y2="81"/>
-      <line x1="43.3" y1="74.3" x2="56.7" y2="87.7"/>
-      <line x1="56.7" y1="74.3" x2="43.3" y2="87.7"/>
-    </g>
-    <polygon points="61,72 65,71.5 65,90 61,90.5" fill="#5CA8FF" stroke-width="1.8"/>
-    <line x1="62.5" y1="76" x2="62.5" y2="87" stroke="#0B2559" stroke-width="1.5"/>
-    <rect x="32" y="54" width="5" height="5" fill="#0B2559" stroke="none"/>
-    <rect x="66" y="47.5" width="6" height="6" fill="#0B2559" stroke="none"/>
-    <rect x="99" y="54.5" width="5" height="5" fill="#0B2559" stroke="none"/>
-    <rect x="32" y="99" width="5" height="5" fill="#0B2559" stroke="none"/>
-    <rect x="66" y="93" width="6" height="6" fill="#0B2559" stroke="none"/>
-    <rect x="99" y="96.5" width="5" height="5" fill="#0B2559" stroke="none"/>
-  </g>
-
-  <!-- 3. ДВА ГАЗОВЫХ ГОРЕЛКИ (стучат друг об друга, разлетаются искры) -->
-  <g filter="url(#wrenchShadow)">
-    <!-- Жёлтые искры при ударе -->
-    <g class="spark">
-      <circle cx="64" cy="84" r="0.8" fill="#FFD700" />
-      <circle cx="64" cy="84" r="0.6" fill="#FFA500" />
-      <circle cx="64" cy="84" r="0.7" fill="#FFD700" />
-      <circle cx="64" cy="84" r="0.5" fill="#FFA500" />
-      <circle cx="64" cy="84" r="0.8" fill="#FFD700" />
-      <circle cx="64" cy="84" r="0.6" fill="#FFA500" />
-      <circle cx="64" cy="84" r="0.7" fill="#FFD700" />
-      <circle cx="64" cy="84" r="0.5" fill="#FFA500" />
-      <circle cx="64" cy="84" r="0.8" fill="#FFD700" />
-      <circle cx="64" cy="84" r="0.6" fill="#FFA500" />
-      <circle cx="64" cy="84" r="0.7" fill="#FFD700" />
-      <circle cx="64" cy="84" r="0.5" fill="#FFA500" />
-      <circle cx="64" cy="84" r="0.8" fill="#FFD700" />
-      <circle cx="64" cy="84" r="0.6" fill="#FFA500" />
-      <circle cx="64" cy="84" r="0.7" fill="#FFD700" />
-      <circle cx="64" cy="84" r="0.5" fill="#FFA500" />
-    </g>
-
-    <!-- Левая газовая горелка -->
-    <g class="wrench-left">
-      <g transform="translate(58, 88) rotate(-30) scale(1.8)">
-        <!-- Пламя -->
-        <path d="M -1.5 -14 Q 0 -24 1.5 -14 Q 0.8 -15 0 -14 Q -0.8 -15 -1.5 -14" fill="#FF6B00" opacity="0.9" />
-        <path d="M -0.8 -14 Q 0 -21 0.8 -14 Q 0.4 -15 0 -14 Q -0.4 -15 -0.8 -14" fill="#FFD700" />
-        <!-- Сопло (медное) -->
-        <path d="M -2.5 -14 L 2.5 -14 L 3.2 -10 L -3.2 -10 Z" fill="#B87333" />
-        <path d="M -3.2 -10 L 3.2 -10 L 2.8 -8 L -2.8 -8 Z" fill="#A0522D" />
-        <!-- Баллон (красный цилиндр) -->
-        <rect x="-4" y="-8" width="8" height="12" rx="1.5" fill="#DC2626" />
-        <!-- Блик на баллоне -->
-        <rect x="-3" y="-7" width="2" height="10" rx="1" fill="#EF4444" opacity="0.3" />
-        <!-- Вентиль -->
-        <rect x="-1.5" y="-10" width="3" height="2.5" rx="0.5" fill="#374151" />
-        <!-- Колесико -->
-        <circle cx="0" cy="-11.5" r="1.8" fill="#1F2937" />
-        <circle cx="0" cy="-11.5" r="1" fill="#374151" />
-        <!-- Ручка колесика -->
-        <line x1="-2.5" y1="-11.5" x2="2.5" y2="-11.5" stroke="#1F2937" stroke-width="0.8" />
-        <line x1="0" y1="-13.3" x2="0" y2="-9.7" stroke="#1F2937" stroke-width="0.8" />
-        <!-- Основание баллона -->
-        <path d="M -4 4 L 4 4 L 3.5 5.5 L -3.5 5.5 Z" fill="#B91C1C" />
-      </g>
-    </g>
-
-    <!-- Правая газовая горелка -->
-    <g class="wrench-right">
-      <g transform="translate(70, 88) rotate(30) scale(1.8)">
-        <!-- Пламя -->
-        <path d="M -1.5 -14 Q 0 -24 1.5 -14 Q 0.8 -15 0 -14 Q -0.8 -15 -1.5 -14" fill="#FF6B00" opacity="0.9" />
-        <path d="M -0.8 -14 Q 0 -21 0.8 -14 Q 0.4 -15 0 -14 Q -0.4 -15 -0.8 -14" fill="#FFD700" />
-        <!-- Сопло (медное) -->
-        <path d="M -2.5 -14 L 2.5 -14 L 3.2 -10 L -3.2 -10 Z" fill="#B87333" />
-        <path d="M -3.2 -10 L 3.2 -10 L 2.8 -8 L -2.8 -8 Z" fill="#A0522D" />
-        <!-- Баллон (красный цилиндр) -->
-        <rect x="-4" y="-8" width="8" height="12" rx="1.5" fill="#DC2626" />
-        <!-- Блик на баллоне -->
-        <rect x="-3" y="-7" width="2" height="10" rx="1" fill="#EF4444" opacity="0.3" />
-        <!-- Вентиль -->
-        <rect x="-1.5" y="-10" width="3" height="2.5" rx="0.5" fill="#374151" />
-        <!-- Колесико -->
-        <circle cx="0" cy="-11.5" r="1.8" fill="#1F2937" />
-        <circle cx="0" cy="-11.5" r="1" fill="#374151" />
-        <!-- Ручка колесика -->
-        <line x1="-2.5" y1="-11.5" x2="2.5" y2="-11.5" stroke="#1F2937" stroke-width="0.8" />
-        <line x1="0" y1="-13.3" x2="0" y2="-9.7" stroke="#1F2937" stroke-width="0.8" />
-        <!-- Основание баллона -->
-        <path d="M -4 4 L 4 4 L 3.5 5.5 L -3.5 5.5 Z" fill="#B91C1C" />
-      </g>
-    </g>
-  </g>
 </svg>
